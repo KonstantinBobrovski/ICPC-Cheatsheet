@@ -1,0 +1,617 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TDR — Contest Cheatsheet</title>
+<style>
+body{font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:#111; font-size:11.5pt;}
+/* Make the TOC page compact so it doesn't consume excessive vertical space */
+.toc{max-width:1200px; margin:6mm auto 4mm; padding:4mm 8mm;}
+.toc h1{font-size:16pt; margin-bottom:3mm}
+.toc p{font-size:11pt; margin-bottom:4mm}
+.toc ul{margin-left:1rem}
+.container{column-count:2; column-gap:2rem; max-width:1200px; margin:6mm auto;}
+h1,h2,h3{break-inside:avoid;}
+pre{background:#f6f8fa; padding:0.5rem; border-radius:4px; overflow:auto; font-size:9.25pt}
+code{font-family: monospace;}
+.topic-title{font-size:11.5pt; font-weight:600; margin-top:0.4rem; margin-bottom:0.2rem;}
+.meta{font-size:8.5pt; color:#666; margin-bottom:0.2rem}
+.section{break-inside:avoid-column; margin-bottom:0.6rem}
+@media print{ .container{ column-break-inside: avoid; } .toc{page-break-after:always;} }
+/* ensure TOC doesn't flow into columns */
+.toc *{break-inside:avoid;}
+</style>
+</head><body>
+<div class="toc"><h1 id="table-of-contents">Table of Contents</h1>
+<p>This quick-reference TRD contains compact pages for common contest topics. Page order follows this table of contents.</p>
+<ol>
+<li>00 TOC</li>
+<li>useful math</li>
+<li>output precision</li>
+<li>BellmanFord</li>
+<li>DSU</li>
+<li>Dijkstra</li>
+<li>Fenwick</li>
+<li>KMP</li>
+<li>Knapsack</li>
+<li>LIS</li>
+<li>SOS DP</li>
+<li>Toposort</li>
+<li>UnionIntervals</li>
+<li>bitset</li>
+<li>erase remove</li>
+<li>hashing</li>
+<li>mo</li>
+<li>radix</li>
+<li>segment tree dynamic</li>
+<li>segment tree static</li>
+<li>sparse table</li>
+<li>suffix automaton</li>
+<li>trie</li>
+</ol>
+</div>
+<div class="container">
+<div class="section" id="topic_topic_useful_math"><div class="topic-title"><strong>USEFUL MATH</strong></div><h1 id="useful-math-snippets">Useful Math Snippets</h1>
+<p>Short: commonly used math utilities and tricks: gcd/lcm, modular arithmetic, fast exponentiation, combinatorics (n choose k precomputation), modular inverses, and overflow-safe multiplication.</p>
+<p>When to use: number theory tasks, combinatorics, modular-counting, geometry helpers.</p>
+<p>Pitfalls:</p>
+<ul>
+<li>Beware overflow when multiplying large long longs; use <code>__int128</code> when needed.</li>
+<li>Modular inverse exists only when modulus is prime (use extended gcd for general case).</li>
+</ul>
+<p>Compact C++ snippets:</p>
+<pre><code class="language-cpp"><span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">modpow</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> a,<span class="hljs-type">long</span> <span class="hljs-type">long</span> e,<span class="hljs-type">long</span> <span class="hljs-type">long</span> mod)</span></span>{ <span class="hljs-type">long</span> <span class="hljs-type">long</span> r=<span class="hljs-number">1</span>; <span class="hljs-keyword">while</span>(e){ <span class="hljs-keyword">if</span>(e&amp;<span class="hljs-number">1</span>) r=(__int128)r*a%mod; a=(__int128)a*a%mod; e&gt;&gt;=<span class="hljs-number">1</span>; } <span class="hljs-keyword">return</span> r; }
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">modinv</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> a,<span class="hljs-type">long</span> <span class="hljs-type">long</span> mod)</span></span>{ <span class="hljs-keyword">return</span> <span class="hljs-built_in">modpow</span>(a, mod<span class="hljs-number">-2</span>, mod); } <span class="hljs-comment">// mod prime</span>
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">gcdll</span><span class="hljs-params">(<span class="hljs-type">long</span> <span class="hljs-type">long</span> a,<span class="hljs-type">long</span> <span class="hljs-type">long</span> b)</span></span>{ <span class="hljs-keyword">return</span> b?<span class="hljs-built_in">gcdll</span>(b,a%b):a; }
+<span class="hljs-comment">// precompute factorials and invfact mod P</span>
+</code></pre>
+<p>Tips:</p>
+<ul>
+<li>Tip1: Use <code>__int128</code> for safe multiply before mod reduction.</li>
+<li>Tip2: Precompute factorials and inverse factorials for repeated nCk queries.</li>
+</ul>
+</div>
+<div class="section" id="topic_topic_output_precision"><div class="topic-title"><strong>OUTPUT PRECISION</strong></div><h1 id="output-precision--io-formatting">Output Precision / I/O formatting</h1>
+<p>Short: control floating output with <code>std::fixed</code>, <code>std::setprecision</code>, and fast I/O with <code>ios::sync_with_stdio(false)</code> and <code>cin.tie(nullptr)</code>.</p>
+<p>When to use: problems requiring exact decimal formatting or very large input sizes.</p>
+<p>Complexity: formatting adds negligible time relative to algorithm runtime; prefer fast I/O for large data.</p>
+<p>Pitfalls:</p>
+<ul>
+<li><code>setprecision</code> affects number of digits after decimal when used with <code>fixed</code>.</li>
+<li>Use <code>printf</code>/<code>scanf</code> when micro-optimization needed (but keep safety in mind).</li>
+</ul>
+<p>Common snippet:</p>
+<pre><code class="language-cpp">ios::<span class="hljs-built_in">sync_with_stdio</span>(<span class="hljs-literal">false</span>);
+cin.<span class="hljs-built_in">tie</span>(<span class="hljs-literal">nullptr</span>);
+cout.<span class="hljs-built_in">setf</span>(std::ios::fixed); cout&lt;&lt;<span class="hljs-built_in">setprecision</span>(<span class="hljs-number">6</span>)&lt;&lt;value&lt;&lt;<span class="hljs-string">&quot;\n&quot;</span>;
+</code></pre>
+<p>Tips:</p>
+<ul>
+<li>Tip1: For relative/absolute error checks, print at least 1e-6 precision, often 1e-9 for doubles in contests.</li>
+<li>Tip2: Use long double for more precision if needed and cast carefully.</li>
+</ul>
+</div>
+<div class="section" id="topic_topic_BellmanFord"><div class="topic-title"><strong>BELLMANFORD</strong></div><h1 id="bellman-ford--negative-weights">Bellman-Ford / Negative Weights</h1>
+<p>Short: single-source shortest paths allowing negative edge weights and detecting negative cycles. O(n*m) time.</p>
+<p>When to use: graphs with negative edges or when negative-cycle detection is needed.</p>
+<p>Complexity: O(n*m).</p>
+<p>Pitfalls:</p>
+<ul>
+<li>Slow for large graphs. SPFA sometimes faster but can degrade to worst-case; use with care.</li>
+<li>Watch for overflow when accumulating distances; use large sentinel.</li>
+</ul>
+<p>Compact C++ template:</p>
+<pre><code class="language-cpp"><span class="hljs-function">vector&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt; <span class="hljs-title">bellman_ford</span><span class="hljs-params">(<span class="hljs-type">int</span> s,<span class="hljs-type">int</span> n,<span class="hljs-type">const</span> vector&lt;tuple&lt;<span class="hljs-type">int</span>,<span class="hljs-type">int</span>,<span class="hljs-type">int</span>&gt;&gt;&amp; edges)</span></span>{
+  <span class="hljs-type">const</span> <span class="hljs-type">long</span> <span class="hljs-type">long</span> INF = (<span class="hljs-type">long</span> <span class="hljs-type">long</span>)<span class="hljs-number">4e18</span>;
+  <span class="hljs-function">vector&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt; <span class="hljs-title">d</span><span class="hljs-params">(n<span class="hljs-number">+1</span>, INF)</span></span>; d[s]=<span class="hljs-number">0</span>;
+  <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;n;i++){
+    <span class="hljs-type">bool</span> changed=<span class="hljs-literal">false</span>;
+    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">auto</span> [u,v,w]: edges) <span class="hljs-keyword">if</span>(d[u]!=INF &amp;&amp; d[v]&gt;d[u]+w){ d[v]=d[u]+w; changed=<span class="hljs-literal">true</span>; }
+    <span class="hljs-keyword">if</span>(!changed) <span class="hljs-keyword">break</span>;
+  }
+  <span class="hljs-comment">// optional: detect negative cycle reachable</span>
+  <span class="hljs-function">vector&lt;<span class="hljs-type">char</span>&gt; <span class="hljs-title">neg</span><span class="hljs-params">(n<span class="hljs-number">+1</span>,<span class="hljs-number">0</span>)</span></span>;
+  <span class="hljs-keyword">for</span>(<span class="hljs-keyword">auto</span> [u,v,w]: edges) <span class="hljs-keyword">if</span>(d[u]!=INF &amp;&amp; d[v]&gt;d[u]+w) neg[v]=<span class="hljs-number">1</span>;
+  <span class="hljs-keyword">return</span> d;
+}
+</code></pre>
+<p>Tips:</p>
+<ul>
+<li>Tip1: For negative edges but no negative cycles repeated many times, use Johnson&#39;s reweighting with Dijkstra.</li>
+<li>Tip2: If you need to find nodes affected by negative cycles, propagate <code>neg</code> via BFS on graph.</li>
+</ul>
+</div>
+<div class="section" id="topic_topic_DSU"><div class="topic-title"><strong>DSU</strong></div><h1 id="disjoint-set-union-dsu--union-find">Disjoint Set Union (DSU / Union-Find)</h1>
+<p>Short: maintain disjoint sets with union and find operations. Use union by size/rank + path compression for near-constant amortized time.</p>
+<p>When to use: Kruskal MST, connected components, offline connectivity, DSU on tree, rollback-DSU for divide-and-conquer.</p>
+<p>Complexity: amortized ~O(α(n)) per operation.</p>
+<p>Pitfalls:</p>
+<ul>
+<li>Remember to return representative from find. Avoid recursive find in deep calls unless tail recursion is guaranteed.</li>
+<li>For rollback DSU, avoid path compression; maintain stack of changes.</li>
+</ul>
+<p>Compact C++ template:</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">DSU</span>{
+  <span class="hljs-type">int</span> n; vector&lt;<span class="hljs-type">int</span>&gt; p, sz;
+  <span class="hljs-built_in">DSU</span>(<span class="hljs-type">int</span> n):<span class="hljs-built_in">n</span>(n),<span class="hljs-built_in">p</span>(n<span class="hljs-number">+1</span>),<span class="hljs-built_in">sz</span>(n<span class="hljs-number">+1</span>,<span class="hljs-number">1</span>){ <span class="hljs-built_in">iota</span>(p.<span class="hljs-built_in">begin</span>(), p.<span class="hljs-built_in">end</span>(), <span class="hljs-number">0</span>); }
+  <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">find</span><span class="hljs-params">(<span class="hljs-type">int</span> a)</span></span>{ <span class="hljs-keyword">while</span>(a!=p[a]) a=p[a]; <span class="hljs-keyword">return</span> a; }
+  <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">unite</span><span class="hljs-params">(<span class="hljs-type">int</span> a,<span class="hljs-type">int</span> b)</span></span>{ a=<span class="hljs-built_in">find</span>(a); b=<span class="hljs-built_in">find</span>(b); <span class="hljs-keyword">if</span>(a==b) <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>; <span class="hljs-keyword">if</span>(sz[a]&lt;sz[b]) <span class="hljs-built_in">swap</span>(a,b); p[b]=a; sz[a]+=sz[b]; <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>; }
+};
+</code></pre>
+<p>Rollback hint:</p>
+<ul>
+<li>Save changes to <code>p</code> and <code>sz</code> on a stack and undo in reverse when reverting updates.</li>
+</ul>
+<p>Tips:</p>
+<ul>
+<li>Tip1: Use 1-based nodes if input follows it.</li>
+<li>Tip2: Store extra data (component size, sum) at root and update on union.</li>
+<li>Tip3: For offline queries, add unions in time and answer with divide-and-conquer + rollback.</li>
+</ul>
+</div>
+<div class="section" id="topic_topic_Dijkstra"><div class="topic-title"><strong>DIJKSTRA</strong></div><h1 id="dijkstra-shortest-paths-non-negative-weights">Dijkstra (shortest paths, non-negative weights)</h1>
+<p>Short: single-source shortest paths for non-negative edge weights using a priority queue; use min-heap. For integer weights and dense graphs consider Dial or radix-heap optimizations.</p>
+<p>When to use: graphs with non-negative weights, many shortest-path queries from single source.</p>
+<p>Complexity: O((n+m) log n) with binary heap; O(m + n log C) with radix-heap for integer weights.</p>
+<p>Pitfalls:</p>
+<ul>
+<li>Dijkstra does not handle negative edges — use Bellman-Ford or Johnson&#39;s algorithm.</li>
+<li>Avoid relaxing outdated distances by checking popped distance.</li>
+</ul>
+<p>Compact C++ template:</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">using</span> pll = pair&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>,<span class="hljs-type">int</span>&gt;;
+<span class="hljs-function">vector&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt; <span class="hljs-title">dijkstra</span><span class="hljs-params">(<span class="hljs-type">int</span> s,<span class="hljs-type">int</span> n,<span class="hljs-type">const</span> vector&lt;vector&lt;pair&lt;<span class="hljs-type">int</span>,<span class="hljs-type">int</span>&gt;&gt;&gt;&amp; g)</span></span>{
+  <span class="hljs-function">vector&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt; <span class="hljs-title">dist</span><span class="hljs-params">(n<span class="hljs-number">+1</span>, (<span class="hljs-type">long</span> <span class="hljs-type">long</span>)<span class="hljs-number">4e18</span>)</span></span>;
+  priority_queue&lt;pll,vector&lt;pll&gt;,greater&lt;pll&gt;&gt; pq;
+  dist[s]=<span class="hljs-number">0</span>; pq.<span class="hljs-built_in">push</span>({<span class="hljs-number">0</span>,s});
+  <span class="hljs-keyword">while</span>(!pq.<span class="hljs-built_in">empty</span>()){
+    <span class="hljs-keyword">auto</span> [d,u]=pq.<span class="hljs-built_in">top</span>(); pq.<span class="hljs-built_in">pop</span>(); <span class="hljs-keyword">if</span>(d!=dist[u]) <span class="hljs-keyword">continue</span>;
+    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">auto</span> [v,w]: g[u]) <span class="hljs-keyword">if</span>(dist[v]&gt;d+w){ dist[v]=d+w; pq.<span class="hljs-built_in">push</span>({dist[v],v}); }
+  }
+  <span class="hljs-keyword">return</span> dist;
+}
+</code></pre>
+<p>Tips:</p>
+<ul>
+<li>Tip1: Use 0-1 BFS for edges with weights 0/1.</li>
+<li>Tip2: For many sources, consider multi-source Dijkstra or rerooting techniques.</li>
+<li>Tip3: Use adjacency lists with pairs (to, weight) and reserve vector sizes.</li>
+</ul>
+</div>
+<div class="section" id="topic_topic_Fenwick"><div class="topic-title"><strong>FENWICK</strong></div><h1 id="fenwick-tree--binary-indexed-tree-bit">Fenwick Tree / Binary Indexed Tree (BIT)</h1>
+<p>Short: supports prefix-sum queries and point updates in O(log n). Variants: range-update/point-query, range-query/point-update, 2D BIT.</p>
+<p>When to use: prefix sums, inversion counting, frequency arrays, coordinate-compressed index queries.</p>
+<p>Complexity: O(log n) update/query, O(n log n) construction (or O(n) via building from array with adds).</p>
+<p>Pitfalls:</p>
+<ul>
+<li>1-based indexing simplifies implementation.</li>
+<li>Beware of index overflow when using <code>i += i &amp; -i</code> on size types.</li>
+<li>Use long long for sums when values large.</li>
+</ul>
+<p>Compact C++ template:</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Fenwick</span>{
+  <span class="hljs-type">int</span> n; vector&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt; f;
+  <span class="hljs-built_in">Fenwick</span>(<span class="hljs-type">int</span> n):<span class="hljs-built_in">n</span>(n),<span class="hljs-built_in">f</span>(n<span class="hljs-number">+1</span>,<span class="hljs-number">0</span>){}
+  <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">add</span><span class="hljs-params">(<span class="hljs-type">int</span> i, <span class="hljs-type">long</span> <span class="hljs-type">long</span> delta)</span></span>{ <span class="hljs-keyword">for</span>(; i&lt;=n; i+=i&amp;-i) f[i]+=delta; }
+  <span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">sum</span><span class="hljs-params">(<span class="hljs-type">int</span> i)</span></span>{ <span class="hljs-type">long</span> <span class="hljs-type">long</span> r=<span class="hljs-number">0</span>; <span class="hljs-keyword">for</span>(; i&gt;<span class="hljs-number">0</span>; i-=i&amp;-i) r+=f[i]; <span class="hljs-keyword">return</span> r; }
+  <span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">range_sum</span><span class="hljs-params">(<span class="hljs-type">int</span> l,<span class="hljs-type">int</span> r)</span></span>{ <span class="hljs-keyword">return</span> <span class="hljs-built_in">sum</span>(r)-<span class="hljs-built_in">sum</span>(l<span class="hljs-number">-1</span>); }
+};
+</code></pre>
+<p>Tips:</p>
+<ul>
+<li>Tip1: For inversion count, iterate from right and query prefix counts.</li>
+<li>Tip2: Use coordinate compression when elements aren&#39;t small indices.</li>
+<li>Tip3: Implement range-add/point-get with two BITs when needed.</li>
+</ul>
+</div>
+<div class="section" id="topic_topic_KMP"><div class="topic-title"><strong>KMP</strong></div><h1 id="knuthmorrispratt-kmp--string-searching">Knuth–Morris–Pratt (KMP) — string searching</h1>
+<p>Short: find occurrences of a pattern in text in O(n+m) by precomputing the prefix-function (pi).</p>
+<p>When to use: exact substring search, border computations, string automata.</p>
+<p>Complexity: O(n+m).</p>
+<p>Pitfalls:</p>
+<ul>
+<li>Off-by-one in prefix function indexing; be consistent (0-based or 1-based).</li>
+<li>Large alphabets don&#39;t affect complexity but may affect implementation choices.</li>
+</ul>
+<p>Compact C++ template:</p>
+<pre><code class="language-cpp"><span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">prefix_function</span><span class="hljs-params">(<span class="hljs-type">const</span> string&amp; s)</span></span>{
+  <span class="hljs-type">int</span> n=s.<span class="hljs-built_in">size</span>(); <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">pi</span><span class="hljs-params">(n)</span></span>; <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;n;i++){ <span class="hljs-type">int</span> j=pi[i<span class="hljs-number">-1</span>]; <span class="hljs-keyword">while</span>(j&gt;<span class="hljs-number">0</span> &amp;&amp; s[i]!=s[j]) j=pi[j<span class="hljs-number">-1</span>]; <span class="hljs-keyword">if</span>(s[i]==s[j]) ++j; pi[i]=j; }
+  <span class="hljs-keyword">return</span> pi;
+}
+<span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">kmp_search</span><span class="hljs-params">(<span class="hljs-type">const</span> string&amp; t,<span class="hljs-type">const</span> string&amp; p)</span></span>{
+  string s = p + <span class="hljs-string">&#x27;#&#x27;</span> + t; <span class="hljs-keyword">auto</span> pi = <span class="hljs-built_in">prefix_function</span>(s); vector&lt;<span class="hljs-type">int</span>&gt; occ;
+  <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=(<span class="hljs-type">int</span>)p.<span class="hljs-built_in">size</span>()<span class="hljs-number">+1</span>;i&lt;(<span class="hljs-type">int</span>)s.<span class="hljs-built_in">size</span>();i++) <span class="hljs-keyword">if</span>(pi[i]==(<span class="hljs-type">int</span>)p.<span class="hljs-built_in">size</span>()) occ.<span class="hljs-built_in">push_back</span>(i<span class="hljs-number">-2</span>*(<span class="hljs-type">int</span>)p.<span class="hljs-built_in">size</span>());
+  <span class="hljs-keyword">return</span> occ; <span class="hljs-comment">// starting indices in t</span>
+}
+</code></pre>
+<p>Tips:</p>
+<ul>
+<li>Tip1: Use pi for minimal cyclic rotations and periodicity checks.</li>
+<li>Tip2: For multiple patterns, consider Aho-Corasick.</li>
+</ul>
+</div>
+<div class="section" id="topic_topic_Knapsack"><div class="topic-title"><strong>KNAPSACK</strong></div><h1 id="knapsack-01-unbounded">Knapsack (0/1, unbounded)</h1>
+<p>Short: classic DP family. 0/1 knapsack: choose items each at most once. Unbounded: items repeated unlimited times. Use bitset optimizations when weights small.</p>
+<p>When to use: bounded optimization under capacity constraints.</p>
+<p>Complexity: typical DP O(n*W) where W is capacity. Use meet-in-the-middle for n~40 and small weights.</p>
+<p>Pitfalls:</p>
+<ul>
+<li>Use reverse iteration for 0/1 knapsack (to avoid reuse in same iteration).</li>
+<li>Watch memory for large W; use bitset or sparse DP where possible.</li>
+</ul>
+<p>Compact C++ templates:</p>
+<p>0/1 knapsack (values only):</p>
+<pre><code class="language-cpp"><span class="hljs-function">vector&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt; <span class="hljs-title">knapsack01</span><span class="hljs-params">(<span class="hljs-type">int</span> n,<span class="hljs-type">int</span> W,<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; w,<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; val)</span></span>{
+  <span class="hljs-function">vector&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt; <span class="hljs-title">dp</span><span class="hljs-params">(W<span class="hljs-number">+1</span>,<span class="hljs-number">0</span>)</span></span>;
+  <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++) <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> cap=W;cap&gt;=w[i];cap--) dp[cap]=<span class="hljs-built_in">max</span>(dp[cap], dp[cap-w[i]]+val[i]);
+  <span class="hljs-keyword">return</span> dp;
+}
+</code></pre>
+<p>Unbounded knapsack:</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++) <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> cap=w[i];cap&lt;=W;cap++) dp[cap]=<span class="hljs-built_in">max</span>(dp[cap], dp[cap-w[i]]+val[i]);
+</code></pre>
+<p>Tips:</p>
+<ul>
+<li>Tip1: For boolean reachable weights only, use <code>bitset</code> and shifts for very fast O(W/word) operations.</li>
+<li>Tip2: For small n (≤40) use meet-in-the-middle to enumerate subsets.</li>
+</ul>
+</div>
+<div class="section" id="topic_topic_LIS"><div class="topic-title"><strong>LIS</strong></div><h1 id="longest-increasing-subsequence-lis--on-log-n">Longest Increasing Subsequence (LIS) — O(n log n)</h1>
+<p>Short: compute length (and optionally reconstruct) of the Longest Increasing Subsequence in O(n log n) using patience sorting / tails array.</p>
+<p>When to use: reorder / minimal moves problems, longest subsequence queries, transform-cost problems.</p>
+<p>Complexity: O(n log n) time, O(n) memory.</p>
+<p>Pitfalls:</p>
+<ul>
+<li>Use lower_bound for strictly increasing? Use lower_bound for non-decreasing handling depending on problem requirement.</li>
+<li>Keep values in long long if input values may exceed int.</li>
+<li>To reconstruct, store predecessor indices and positions of tails.</li>
+</ul>
+<p>Compact C++ template (length only):</p>
+<pre><code class="language-cpp"><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">lis_length</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a)</span></span>{
+  vector&lt;<span class="hljs-type">int</span>&gt; tails;
+  <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> x: a){
+    <span class="hljs-keyword">auto</span> it = <span class="hljs-built_in">lower_bound</span>(tails.<span class="hljs-built_in">begin</span>(), tails.<span class="hljs-built_in">end</span>(), x);
+    <span class="hljs-keyword">if</span>(it==tails.<span class="hljs-built_in">end</span>()) tails.<span class="hljs-built_in">push_back</span>(x);
+    <span class="hljs-keyword">else</span> *it = x;
+  }
+  <span class="hljs-keyword">return</span> (<span class="hljs-type">int</span>)tails.<span class="hljs-built_in">size</span>();
+}
+</code></pre>
+<p>Reconstruction variant (indices) — sketch:</p>
+<ul>
+<li>Maintain <code>tails_val[len]</code> = value, <code>tails_idx[len]</code> = index, and <code>prev[i]</code> pointer. When placing a[i] at pos, set prev[i] = tails_idx[pos-1]. At end, follow tails_idx[last] via prev[] to reconstruct.</li>
+</ul>
+<p>Example (quick): LIS of [3,1,2,1,8] =&gt; length 3 (1,2,8).</p>
+<p>Tips:</p>
+<ul>
+<li>Tip1: For non-decreasing LIS allow equal values by using upper_bound instead.</li>
+<li>Tip2: Use coordinate compression when dealing with large values and additional BIT-based queries.</li>
+<li>Tip3: Keep both length-only and reconstruct templates in your cheatsheet.</li>
+</ul>
+</div>
+<div class="section" id="topic_topic_SOS_DP"><div class="topic-title"><strong>SOS DP</strong></div><h1 id="sos--dp-over-subsets-bitmask-dp">SOS / DP over Subsets (bitmask DP)</h1>
+<p>Short: compute values over all subsets efficiently using subset-convolution-like transforms (SOS) in O(n * 2^n).</p>
+<p>When to use: problems requiring DP across subsets, fast zeta/moebius transforms on hypercube, counting functions on subsets.</p>
+<p>Complexity: O(n * 2^n) typically.</p>
+<p>Pitfalls:</p>
+<ul>
+<li>n ≤ 20 typically. Watch memory 2^n sizes.</li>
+<li>Understand whether you need superset or subset transform (direction matters).</li>
+</ul>
+<p>Compact C++ template (subset zeta transform):</p>
+<pre><code class="language-cpp"><span class="hljs-comment">// f[mask] -&gt; sum over submasks g[mask]</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">sos_zeta</span><span class="hljs-params">(vector&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt;&amp; f,<span class="hljs-type">int</span> n)</span></span>{
+  <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++) <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> mask=<span class="hljs-number">0</span>;mask&lt;(<span class="hljs-number">1</span>&lt;&lt;n);mask++) <span class="hljs-keyword">if</span>(mask&amp;(<span class="hljs-number">1</span>&lt;&lt;i)) f[mask]+=f[mask^(<span class="hljs-number">1</span>&lt;&lt;i)];
+}
+<span class="hljs-comment">// inverse (moebius)</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">sos_moebius</span><span class="hljs-params">(vector&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt;&amp; f,<span class="hljs-type">int</span> n)</span></span>{
+  <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++) <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> mask=<span class="hljs-number">0</span>;mask&lt;(<span class="hljs-number">1</span>&lt;&lt;n);mask++) <span class="hljs-keyword">if</span>(mask&amp;(<span class="hljs-number">1</span>&lt;&lt;i)) f[mask]-=f[mask^(<span class="hljs-number">1</span>&lt;&lt;i)];
+}
+</code></pre>
+<p>Tips:</p>
+<ul>
+<li>Tip1: Use bit tricks to iterate submasks: for(int s=mask; s; s=(s-1)&amp;mask) { ... } and include s=0 if needed.</li>
+<li>Tip2: For convolution on subsets consider FWHT (subset convolution is heavier).</li>
+</ul>
+</div>
+<div class="section" id="topic_topic_Toposort"><div class="topic-title"><strong>TOPOSORT</strong></div><h1 id="topological-sort">Topological Sort</h1>
+<p>Short: linear ordering of vertices in a DAG. Use Kahn&#39;s algorithm (BFS) or DFS post-order.</p>
+<p>When to use: dependency resolution, DAG DP, ordering constraints, scheduling.</p>
+<p>Complexity: O(n+m).</p>
+<p>Pitfalls:</p>
+<ul>
+<li>Graph must be acyclic. Detect cycles by checking processed nodes count.</li>
+<li>Use queue for Kahn; recursion depth for DFS may be an issue on large graphs.</li>
+</ul>
+<p>Compact C++ templates:</p>
+<p>Kahn (BFS):</p>
+<pre><code class="language-cpp"><span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">kahn</span><span class="hljs-params">(<span class="hljs-type">int</span> n,<span class="hljs-type">const</span> vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt;&amp; g)</span></span>{
+  <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">indeg</span><span class="hljs-params">(n<span class="hljs-number">+1</span>,<span class="hljs-number">0</span>)</span>, order</span>; queue&lt;<span class="hljs-type">int</span>&gt; q;
+  <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> u=<span class="hljs-number">1</span>;u&lt;=n;u++) <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> v: g[u]) indeg[v]++;
+  <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> u=<span class="hljs-number">1</span>;u&lt;=n;u++) <span class="hljs-keyword">if</span>(indeg[u]==<span class="hljs-number">0</span>) q.<span class="hljs-built_in">push</span>(u);
+  <span class="hljs-keyword">while</span>(!q.<span class="hljs-built_in">empty</span>()){ <span class="hljs-type">int</span> u=q.<span class="hljs-built_in">front</span>(); q.<span class="hljs-built_in">pop</span>(); order.<span class="hljs-built_in">push_back</span>(u); <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> v:g[u]) <span class="hljs-keyword">if</span>(--indeg[v]==<span class="hljs-number">0</span>) q.<span class="hljs-built_in">push</span>(v); }
+  <span class="hljs-keyword">if</span>((<span class="hljs-type">int</span>)order.<span class="hljs-built_in">size</span>()!=n) <span class="hljs-keyword">return</span> {}; <span class="hljs-comment">// cycle</span>
+  <span class="hljs-keyword">return</span> order;
+}
+</code></pre>
+<p>DFS variant: reverse post-order.</p>
+<p>Tips:</p>
+<ul>
+<li>Tip1: For lexicographically smallest topo, use min-heap instead of queue.</li>
+<li>Tip2: Use topo order to DP over DAG nodes.</li>
+</ul>
+</div>
+<div class="section" id="topic_topic_UnionIntervals"><div class="topic-title"><strong>UNIONINTERVALS</strong></div><h1 id="union-of-intervals--sweep-line">Union of Intervals / Sweep Line</h1>
+<p>Short: compute union length, count overlaps, or process interval events using sweep-line (sort endpoints and sweep with counters).</p>
+<p>When to use: interval coverage, active segments, scheduling conflicts, measure union length.</p>
+<p>Complexity: O(n log n) for sorting endpoints.</p>
+<p>Pitfalls:</p>
+<ul>
+<li>Handle inclusive/exclusive endpoints consistently.</li>
+<li>For many queries dynamic structures (segment tree or ordered set) may be needed.</li>
+</ul>
+<p>Compact C++ approach (union length):</p>
+<pre><code class="language-cpp"><span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">union_length</span><span class="hljs-params">(vector&lt;pair&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>,<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt;&gt;&amp; segs)</span></span>{
+  <span class="hljs-built_in">sort</span>(segs.<span class="hljs-built_in">begin</span>(), segs.<span class="hljs-built_in">end</span>()); <span class="hljs-type">long</span> <span class="hljs-type">long</span> ans=<span class="hljs-number">0</span>, curL=<span class="hljs-number">-9e18</span>, curR=<span class="hljs-number">-9e18</span>;
+  <span class="hljs-keyword">for</span>(<span class="hljs-keyword">auto</span> [l,r]: segs){ <span class="hljs-keyword">if</span>(r&lt;l) <span class="hljs-built_in">swap</span>(l,r); <span class="hljs-keyword">if</span>(l&gt;curR){ ans += curR - curL; curL=l; curR=r; } <span class="hljs-keyword">else</span> curR = <span class="hljs-built_in">max</span>(curR, r); }
+  ans += <span class="hljs-built_in">max</span>(<span class="hljs-number">0LL</span>, curR - curL); <span class="hljs-keyword">return</span> ans;
+}
+</code></pre>
+<p>Tips:</p>
+<ul>
+<li>Tip1: Use coordinate compression + segment tree for dynamic interval union queries.</li>
+<li>Tip2: Use event array of (x, type) where type=+1 for start, -1 for end to count overlaps.</li>
+</ul>
+</div>
+<div class="section" id="topic_topic_bitset"><div class="topic-title"><strong>BITSET</strong></div><h1 id="stdbitset-and-bit-tricks"><code>std::bitset</code> and bit tricks</h1>
+<p>Short: <code>std::bitset&lt;N&gt;</code> provides fast bitwise operations, counting, shifts. Useful for compact sets and fast convolution-like shifts.</p>
+<p>When to use: boolean DP over small domains, fast set operations, masks where N is compile-time constant.</p>
+<p>Complexity: operations are O(N/word) but highly optimized.</p>
+<p>Pitfalls:</p>
+<ul>
+<li><code>std::bitset</code> requires compile-time size. For runtime-size use vector<uint64_t> or <code>boost::dynamic_bitset</code>.</li>
+<li>Beware operator overloads precedence in expressions.</li>
+</ul>
+<p>Common operations:</p>
+<pre><code class="language-cpp">bitset&lt;1000&gt; b; b.<span class="hljs-built_in">set</span>(<span class="hljs-number">5</span>); b.<span class="hljs-built_in">reset</span>(<span class="hljs-number">3</span>); b.<span class="hljs-built_in">flip</span>(); b&lt;&lt;=<span class="hljs-number">2</span>; <span class="hljs-keyword">auto</span> c = (b &amp; other); <span class="hljs-type">size_t</span> cnt = b.<span class="hljs-built_in">count</span>();
+</code></pre>
+<p>Tips:</p>
+<ul>
+<li>Tip1: Use bitset for knapsack boolean DP: shift and OR trick.</li>
+<li>Tip2: Use builtin popcount <code>__builtin_popcountll</code> on words when using custom bit arrays.</li>
+</ul>
+</div>
+<div class="section" id="topic_topic_erase_remove"><div class="topic-title"><strong>ERASE REMOVE</strong></div><h1 id="eraseremove-idiom-and-container-erase-patterns">Erase–Remove Idiom and Container Erase Patterns</h1>
+<p>Short: C++ <code>erase-remove</code> idiom removes elements matching a predicate efficiently from sequence containers. For associative containers use <code>erase(it)</code> while iterating safely.</p>
+<p>When to use: filter elements from <code>vector</code>, <code>deque</code>, or remove-by-value.</p>
+<p>Complexity: <code>erase-remove</code> is O(n).</p>
+<p>Pitfalls:</p>
+<ul>
+<li><code>v.erase(remove(v.begin(), v.end(), x), v.end());</code> removes by value.</li>
+<li>For predicate: <code>v.erase(remove_if(v.begin(), v.end(), pred), v.end());</code>.</li>
+<li>When erasing while iterating maps/sets, use <code>it = m.erase(it)</code> in C++11+.</li>
+</ul>
+<p>Examples:</p>
+<pre><code class="language-cpp">vector&lt;<span class="hljs-type">int</span>&gt; v = {<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">3</span>,<span class="hljs-number">2</span>,<span class="hljs-number">4</span>}; v.<span class="hljs-built_in">erase</span>(<span class="hljs-built_in">remove</span>(v.<span class="hljs-built_in">begin</span>(), v.<span class="hljs-built_in">end</span>(), <span class="hljs-number">2</span>), v.<span class="hljs-built_in">end</span>());
+<span class="hljs-keyword">for</span>(<span class="hljs-keyword">auto</span> it = m.<span class="hljs-built_in">begin</span>(); it!=m.<span class="hljs-built_in">end</span>();){ <span class="hljs-keyword">if</span>(<span class="hljs-built_in">cond</span>(*it)) it = m.<span class="hljs-built_in">erase</span>(it); <span class="hljs-keyword">else</span> ++it; }
+</code></pre>
+<p>Tips:</p>
+<ul>
+<li>Tip1: <code>remove</code> shifts elements and returns new logical end — always pair with <code>erase</code>.</li>
+<li>Tip2: For performance, prefer swap-and-pop for removing when order doesn&#39;t matter.</li>
+</ul>
+</div>
+<div class="section" id="topic_topic_hashing"><div class="topic-title"><strong>HASHING</strong></div><h1 id="rolling--string-hashing">Rolling / String Hashing</h1>
+<p>One-line: Fast probabilistic string comparison using polynomial rolling hashes; useful for equality and substring checks.</p>
+<p>When to use: Compare substrings in O(1) after O(n) preprocess, detect repeats, string deduplication, palindrome checks.</p>
+<p>Complexity: Precompute O(n), query O(1). Double hashing reduces collision probability.</p>
+<p>Pitfalls: Single-modulus can collide; use two moduli or 64-bit randomized base; be careful with overflow.</p>
+<p>Template (C++):</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">using</span> ull = <span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> <span class="hljs-type">long</span>;
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">RH</span> {
+  vector&lt;ull&gt; h, p; ull B;
+  <span class="hljs-built_in">RH</span>(<span class="hljs-type">const</span> string &amp;s, ull B_=<span class="hljs-number">1315423911ull</span>): <span class="hljs-built_in">B</span>(B_){
+    <span class="hljs-type">int</span> n=s.<span class="hljs-built_in">size</span>(); h.<span class="hljs-built_in">assign</span>(n<span class="hljs-number">+1</span>,<span class="hljs-number">0</span>); p.<span class="hljs-built_in">assign</span>(n<span class="hljs-number">+1</span>,<span class="hljs-number">1</span>);
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;++i){ h[i<span class="hljs-number">+1</span>]=h[i]*B + (<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span>)s[i]; p[i<span class="hljs-number">+1</span>]=p[i]*B; }
+  }
+  <span class="hljs-function">ull <span class="hljs-title">get</span><span class="hljs-params">(<span class="hljs-type">int</span> l,<span class="hljs-type">int</span> r)</span></span>{ <span class="hljs-comment">// [l,r)</span>
+    <span class="hljs-keyword">return</span> h[r] - h[l]*p[r-l];
+  }
+};
+</code></pre>
+<p>Tips: For safety use two different bases/moduli or the 128-bit/64-bit trick (splitmix64 seed). Use <code>get(l,r)</code> for substring hash.</p>
+</div>
+<div class="section" id="topic_topic_mo"><div class="topic-title"><strong>MO</strong></div><h1 id="mos-algorithm">Mo&#39;s Algorithm</h1>
+<p>One-line: Offline sqrt-decomposition technique to answer many range queries with expensive add/remove operations.</p>
+<p>When to use: Many static range queries (e.g., number of distinct elements, frequency-based answers) where updates are not required.</p>
+<p>Complexity: O((N+Q) * sqrt(N)) typical, with per-add/remove cost depending on the problem.</p>
+<p>Pitfalls: Order queries by blocks and R; coordinate compression may be necessary; careful with 0-based vs 1-based indices.</p>
+<p>Template (C++):</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Query</span>{<span class="hljs-type">int</span> l,r,idx;};
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">mo_solve</span><span class="hljs-params">(<span class="hljs-type">int</span> n, vector&lt;Query&gt;&amp; qs, <span class="hljs-keyword">auto</span> add, <span class="hljs-keyword">auto</span> remove, <span class="hljs-keyword">auto</span> answer)</span></span>{
+  <span class="hljs-type">int</span> B = <span class="hljs-built_in">max</span>(<span class="hljs-number">1</span>,(<span class="hljs-type">int</span>)(<span class="hljs-built_in">sqrt</span>(n)));
+  <span class="hljs-built_in">sort</span>(qs.<span class="hljs-built_in">begin</span>(), qs.<span class="hljs-built_in">end</span>(), [&amp;](<span class="hljs-type">const</span> Query&amp;a,<span class="hljs-type">const</span> Query&amp;b){
+    <span class="hljs-keyword">if</span>(a.l/B != b.l/B) <span class="hljs-keyword">return</span> a.l &lt; b.l; <span class="hljs-built_in">return</span> (a.l/B &amp; <span class="hljs-number">1</span>) ? a.r &gt; b.r : a.r &lt; b.r;
+  });
+  <span class="hljs-type">int</span> L=<span class="hljs-number">0</span>,R=<span class="hljs-number">-1</span>; <span class="hljs-keyword">for</span>(<span class="hljs-keyword">auto</span> &amp;q: qs){ <span class="hljs-keyword">while</span>(L&gt;q.l) <span class="hljs-built_in">add</span>(--L); <span class="hljs-keyword">while</span>(R&lt;q.r) <span class="hljs-built_in">add</span>(++R); <span class="hljs-keyword">while</span>(L&lt;q.l) <span class="hljs-built_in">remove</span>(L++); <span class="hljs-keyword">while</span>(R&gt;q.r) <span class="hljs-built_in">remove</span>(R--); <span class="hljs-built_in">answer</span>(q.idx); }
+  <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>; }
+</code></pre>
+<p>Tips: Use Hilbert order for practical speedups; implement <code>add/remove</code> carefully and keep an external <code>res</code> that <code>answer</code> stores.</p>
+</div>
+<div class="section" id="topic_topic_radix"><div class="topic-title"><strong>RADIX</strong></div><h1 id="radix--radix-sort--radix-trie">Radix / Radix Sort / Radix Trie</h1>
+<p>Short: radix sort sorts integers by processing digits (base B) in O(n * digits). Radix trie (binary trie) useful for xor maximization and fast inserts.</p>
+<p>When to use: sorting integers fast (especially fixed-width), maximum xor pair queries, bitwise tries.</p>
+<p>Complexity: O(n * w) where w is number of digits/bits (e.g., 32 or 64).</p>
+<p>Pitfalls:</p>
+<ul>
+<li>Not comparison-based; careful with signed numbers. Use stable counting sort per digit for LSD radix.</li>
+</ul>
+<p>Compact C++ templates:</p>
+<p>Radix sort (32-bit integers, base 2^16):</p>
+<pre><code class="language-cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">radix_sort</span><span class="hljs-params">(vector&lt;<span class="hljs-type">uint32_t</span>&gt;&amp; a)</span></span>{
+  <span class="hljs-type">int</span> n=a.<span class="hljs-built_in">size</span>(); <span class="hljs-function">vector&lt;<span class="hljs-type">uint32_t</span>&gt; <span class="hljs-title">b</span><span class="hljs-params">(n)</span></span>;
+  <span class="hljs-type">const</span> <span class="hljs-type">int</span> B=<span class="hljs-number">16</span>, M=(<span class="hljs-number">1</span>&lt;&lt;B);
+  <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">cnt</span><span class="hljs-params">(M)</span></span>;
+  <span class="hljs-comment">// low bits</span>
+  <span class="hljs-built_in">fill</span>(cnt.<span class="hljs-built_in">begin</span>(),cnt.<span class="hljs-built_in">end</span>(),<span class="hljs-number">0</span>); <span class="hljs-keyword">for</span>(<span class="hljs-keyword">auto</span> x:a) cnt[x &amp; (M<span class="hljs-number">-1</span>)]++;
+  <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;M;i++) cnt[i]+=cnt[i<span class="hljs-number">-1</span>]; <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=n<span class="hljs-number">-1</span>;i&gt;=<span class="hljs-number">0</span>;i--) b[--cnt[a[i] &amp; (M<span class="hljs-number">-1</span>)]] = a[i];
+  <span class="hljs-comment">// high bits</span>
+  <span class="hljs-built_in">fill</span>(cnt.<span class="hljs-built_in">begin</span>(),cnt.<span class="hljs-built_in">end</span>(),<span class="hljs-number">0</span>); <span class="hljs-keyword">for</span>(<span class="hljs-keyword">auto</span> x:b) cnt[(x&gt;&gt;B) &amp; (M<span class="hljs-number">-1</span>)]++;
+  <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;M;i++) cnt[i]+=cnt[i<span class="hljs-number">-1</span>]; <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=n<span class="hljs-number">-1</span>;i&gt;=<span class="hljs-number">0</span>;i--) a[--cnt[(b[i]&gt;&gt;B)&amp;(M<span class="hljs-number">-1</span>)]] = b[i];
+}
+</code></pre>
+<p>Binary trie (max xor):</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span>{ <span class="hljs-type">int</span> ch[<span class="hljs-number">2</span>]; <span class="hljs-built_in">Node</span>(){ ch[<span class="hljs-number">0</span>]=ch[<span class="hljs-number">1</span>]=<span class="hljs-number">-1</span>; } };
+<span class="hljs-function">vector&lt;Node&gt; <span class="hljs-title">trie</span><span class="hljs-params">(<span class="hljs-number">1</span>)</span></span>;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">insert_xor</span><span class="hljs-params">(<span class="hljs-type">uint32_t</span> x)</span></span>{ <span class="hljs-type">int</span> v=<span class="hljs-number">0</span>; <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> b=<span class="hljs-number">31</span>;b&gt;=<span class="hljs-number">0</span>;b--){ <span class="hljs-type">int</span> c=(x&gt;&gt;b)&amp;<span class="hljs-number">1</span>; <span class="hljs-keyword">if</span>(trie[v].ch[c]==<span class="hljs-number">-1</span>){ trie[v].ch[c]=trie.<span class="hljs-built_in">size</span>(); trie.<span class="hljs-built_in">emplace_back</span>(); } v=trie[v].ch[c]; } }
+<span class="hljs-function"><span class="hljs-type">uint32_t</span> <span class="hljs-title">max_xor</span><span class="hljs-params">(<span class="hljs-type">uint32_t</span> x)</span></span>{ <span class="hljs-type">int</span> v=<span class="hljs-number">0</span>; <span class="hljs-type">uint32_t</span> res=<span class="hljs-number">0</span>; <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> b=<span class="hljs-number">31</span>;b&gt;=<span class="hljs-number">0</span>;b--){ <span class="hljs-type">int</span> want=<span class="hljs-number">1</span>-((x&gt;&gt;b)&amp;<span class="hljs-number">1</span>); <span class="hljs-keyword">if</span>(trie[v].ch[want]!=<span class="hljs-number">-1</span>){ res |= (<span class="hljs-number">1u</span>&lt;&lt;b); v=trie[v].ch[want]; } <span class="hljs-keyword">else</span> v=trie[v].ch[<span class="hljs-number">1</span>-want]; } <span class="hljs-keyword">return</span> res; }
+</code></pre>
+<p>Tips:</p>
+<ul>
+<li>Tip1: For large N use 16-bit RADIX passes to balance memory and speed.</li>
+<li>Tip2: For signed ints, flip sign bit before radix sort to sort correctly.</li>
+</ul>
+</div>
+<div class="section" id="topic_topic_segment_tree_dynamic"><div class="topic-title"><strong>SEGMENT TREE DYNAMIC</strong></div><h1 id="segment-tree-dynamic--persistent--implicit">Segment Tree (dynamic / persistent / implicit)</h1>
+<p>Short: dynamic or persistent segment trees allocate nodes on demand (sparse) or create versions for rollbacks/immutable snapshots.</p>
+<p>When to use: coordinates too large for dense arrays, persistent queries over time (kth on prefix), memory-limited sparse ranges.</p>
+<p>Complexity: O(log C) per op (C = coordinate range or compressed size), memory O(#updates * log C) for persistent copies.</p>
+<p>Pitfalls:</p>
+<ul>
+<li>Manage memory carefully; recursion depth on large ranges may be high.</li>
+<li>For persistent trees, reuse unchanged child pointers to share structure.</li>
+</ul>
+<p>Compact C++ implicit node template (range sum):</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span>{ <span class="hljs-type">long</span> <span class="hljs-type">long</span> sum=<span class="hljs-number">0</span>; Node *l=<span class="hljs-literal">nullptr</span>,*r=<span class="hljs-literal">nullptr</span>; };
+<span class="hljs-function">Node* <span class="hljs-title">add</span><span class="hljs-params">(Node* v,<span class="hljs-type">int</span> l,<span class="hljs-type">int</span> r,<span class="hljs-type">int</span> idx,<span class="hljs-type">long</span> <span class="hljs-type">long</span> delta)</span></span>{
+  <span class="hljs-keyword">if</span>(!v) v=<span class="hljs-keyword">new</span> <span class="hljs-built_in">Node</span>(); Node* u=<span class="hljs-keyword">new</span> <span class="hljs-built_in">Node</span>(*v);
+  <span class="hljs-keyword">if</span>(l==r){ u-&gt;sum += delta; <span class="hljs-keyword">return</span> u; }
+  <span class="hljs-type">int</span> m=(l+r)&gt;&gt;<span class="hljs-number">1</span>;
+  <span class="hljs-keyword">if</span>(idx&lt;=m) u-&gt;l = <span class="hljs-built_in">add</span>(v?u-&gt;l:<span class="hljs-literal">nullptr</span>,l,m,idx,delta);
+  <span class="hljs-keyword">else</span> u-&gt;r = <span class="hljs-built_in">add</span>(v?u-&gt;r:<span class="hljs-literal">nullptr</span>,m<span class="hljs-number">+1</span>,r,idx,delta);
+  u-&gt;sum = (u-&gt;l?u-&gt;l-&gt;sum:<span class="hljs-number">0</span>) + (u-&gt;r?u-&gt;r-&gt;sum:<span class="hljs-number">0</span>);
+  <span class="hljs-keyword">return</span> u;
+}
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">query</span><span class="hljs-params">(Node* v,<span class="hljs-type">int</span> l,<span class="hljs-type">int</span> r,<span class="hljs-type">int</span> ql,<span class="hljs-type">int</span> qr)</span></span>{ <span class="hljs-keyword">if</span>(!v||ql&gt;r||qr&lt;l) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>; <span class="hljs-keyword">if</span>(ql&lt;=l&amp;&amp;r&lt;=qr) <span class="hljs-keyword">return</span> v-&gt;sum; <span class="hljs-type">int</span> m=(l+r)&gt;&gt;<span class="hljs-number">1</span>; <span class="hljs-keyword">return</span> <span class="hljs-built_in">query</span>(v-&gt;l,l,m,ql,qr)+<span class="hljs-built_in">query</span>(v-&gt;r,m<span class="hljs-number">+1</span>,r,ql,qr); }
+</code></pre>
+<p>Tips:</p>
+<ul>
+<li>Tip1: Use pooling/arena allocator to avoid many small <code>new</code> calls.</li>
+<li>Tip2: Use coordinate compression to reduce C to number of distinct coordinates.</li>
+<li>Tip3: For persistent kth queries, build version for each prefix.</li>
+</ul>
+</div>
+<div class="section" id="topic_topic_segment_tree_static"><div class="topic-title"><strong>SEGMENT TREE STATIC</strong></div><h1 id="segment-tree-staticarray-backed">Segment Tree (static/array-backed)</h1>
+<p>Short: array-backed segment tree (heap-style) for range queries and point/range updates. Fast, low-overhead, cache-friendly.</p>
+<p>When to use: range sum/min/max, kth-order queries (with frequency segtree), range assignment/add with lazy propagation.</p>
+<p>Complexity: O(log n) per update/query, O(n) memory (4n safe bound).</p>
+<p>Pitfalls:</p>
+<ul>
+<li>Use iterative or recursive variant; iterative (bottom-up) has smaller constant factors.</li>
+<li>For range updates with lazy propagation, keep careful push/pull semantics.</li>
+<li>Use 64-bit where sums can overflow.</li>
+</ul>
+<p>Compact recursive C++ template (point update, range query):</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">SegTree</span>{
+  <span class="hljs-type">int</span> n; vector&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt; st;
+  <span class="hljs-built_in">SegTree</span>(<span class="hljs-type">int</span> n):<span class="hljs-built_in">n</span>(n),<span class="hljs-built_in">st</span>(<span class="hljs-number">4</span>*n,<span class="hljs-number">0</span>){}
+  <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">build</span><span class="hljs-params">(<span class="hljs-type">int</span> p,<span class="hljs-type">int</span> l,<span class="hljs-type">int</span> r,<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">long</span> <span class="hljs-type">long</span>&gt;&amp; a)</span></span>{
+    <span class="hljs-keyword">if</span>(l==r){ st[p]=a[l]; <span class="hljs-keyword">return</span>; }
+    <span class="hljs-type">int</span> m=(l+r)&gt;&gt;<span class="hljs-number">1</span>; <span class="hljs-built_in">build</span>(p&lt;&lt;<span class="hljs-number">1</span>,l,m,a); <span class="hljs-built_in">build</span>(p&lt;&lt;<span class="hljs-number">1</span>|<span class="hljs-number">1</span>,m<span class="hljs-number">+1</span>,r,a);
+    st[p]=st[p&lt;&lt;<span class="hljs-number">1</span>]+st[p&lt;&lt;<span class="hljs-number">1</span>|<span class="hljs-number">1</span>];
+  }
+  <span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">query</span><span class="hljs-params">(<span class="hljs-type">int</span> p,<span class="hljs-type">int</span> l,<span class="hljs-type">int</span> r,<span class="hljs-type">int</span> ql,<span class="hljs-type">int</span> qr)</span></span>{
+    <span class="hljs-keyword">if</span>(ql&gt;r||qr&lt;l) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>; <span class="hljs-keyword">if</span>(ql&lt;=l&amp;&amp;r&lt;=qr) <span class="hljs-keyword">return</span> st[p];
+    <span class="hljs-type">int</span> m=(l+r)&gt;&gt;<span class="hljs-number">1</span>; <span class="hljs-keyword">return</span> <span class="hljs-built_in">query</span>(p&lt;&lt;<span class="hljs-number">1</span>,l,m,ql,qr)+<span class="hljs-built_in">query</span>(p&lt;&lt;<span class="hljs-number">1</span>|<span class="hljs-number">1</span>,m<span class="hljs-number">+1</span>,r,ql,qr);
+  }
+  <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">update</span><span class="hljs-params">(<span class="hljs-type">int</span> p,<span class="hljs-type">int</span> l,<span class="hljs-type">int</span> r,<span class="hljs-type">int</span> idx,<span class="hljs-type">long</span> <span class="hljs-type">long</span> val)</span></span>{
+    <span class="hljs-keyword">if</span>(l==r){ st[p]+=val; <span class="hljs-keyword">return</span>; }
+    <span class="hljs-type">int</span> m=(l+r)&gt;&gt;<span class="hljs-number">1</span>; <span class="hljs-keyword">if</span>(idx&lt;=m) <span class="hljs-built_in">update</span>(p&lt;&lt;<span class="hljs-number">1</span>,l,m,idx,val); <span class="hljs-keyword">else</span> <span class="hljs-built_in">update</span>(p&lt;&lt;<span class="hljs-number">1</span>|<span class="hljs-number">1</span>,m<span class="hljs-number">+1</span>,r,idx,val);
+    st[p]=st[p&lt;&lt;<span class="hljs-number">1</span>]+st[p&lt;&lt;<span class="hljs-number">1</span>|<span class="hljs-number">1</span>];
+  }
+};
+</code></pre>
+<p>Lazy propagation hint (range add): store <code>lazy[p]</code> and <code>push(p,l,r)</code> which applies <code>lazy[p]</code> to children.</p>
+<p>Tips:</p>
+<ul>
+<li>Tip1: For static arrays, consider iterative segment tree for smaller constants.</li>
+<li>Tip2: For kth-order, store counts at nodes and walk tree to find k-th.</li>
+<li>Tip3: Reserve size 4*n or use next power-of-two iterative implementation.</li>
+</ul>
+</div>
+<div class="section" id="topic_topic_sparse_table"><div class="topic-title"><strong>SPARSE TABLE</strong></div><h1 id="sparse-table">Sparse Table</h1>
+<p>One-line: Immutable-range RMQ structure that answers idempotent queries (min/max/gcd) in O(1) after O(n log n) build.</p>
+<p>When to use: Static arrays with many range-min/max/gcd queries and no updates.</p>
+<p>Complexity: Build O(n log n), query O(1).</p>
+<p>Pitfalls: Only works for idempotent operations (min/max/gcd); not suitable for sum unless using idempotent transform.</p>
+<p>Template (C++):</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">SparseTable</span> {
+  vector&lt;vector&lt;<span class="hljs-type">int</span>&gt;&gt; st; vector&lt;<span class="hljs-type">int</span>&gt; lg;
+  <span class="hljs-built_in">SparseTable</span>(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; a){
+    <span class="hljs-type">int</span> n=a.<span class="hljs-built_in">size</span>(), K=<span class="hljs-number">32</span>-__builtin_clz(n);
+    st.<span class="hljs-built_in">assign</span>(K, <span class="hljs-built_in">vector</span>&lt;<span class="hljs-type">int</span>&gt;(n)); lg.<span class="hljs-built_in">assign</span>(n<span class="hljs-number">+1</span>,<span class="hljs-number">0</span>);
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">2</span>;i&lt;=n;++i) lg[i]=lg[i/<span class="hljs-number">2</span>]<span class="hljs-number">+1</span>;
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;++i) st[<span class="hljs-number">0</span>][i]=a[i];
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> k=<span class="hljs-number">1</span>;k&lt;K;++k) <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i + (<span class="hljs-number">1</span>&lt;&lt;k) &lt;= n; ++i)
+      st[k][i] = <span class="hljs-built_in">min</span>(st[k<span class="hljs-number">-1</span>][i], st[k<span class="hljs-number">-1</span>][i + (<span class="hljs-number">1</span>&lt;&lt;(k<span class="hljs-number">-1</span>))]);
+  }
+  <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">query</span><span class="hljs-params">(<span class="hljs-type">int</span> l,<span class="hljs-type">int</span> r)</span></span>{ <span class="hljs-type">int</span> k=lg[r-l<span class="hljs-number">+1</span>]; <span class="hljs-keyword">return</span> <span class="hljs-built_in">min</span>(st[k][l], st[k][r-(<span class="hljs-number">1</span>&lt;&lt;k)<span class="hljs-number">+1</span>]); }
+};
+</code></pre>
+<p>Tips: Precompute <code>lg</code> for fast k; swap <code>min</code> with <code>max</code>/<code>gcd</code> as needed. Use zero-based indices.</p>
+</div>
+<div class="section" id="topic_topic_suffix_automaton"><div class="topic-title"><strong>SUFFIX AUTOMATON</strong></div><h1 id="suffix-automaton">Suffix Automaton</h1>
+<p>One-line: Compact automaton that represents all substrings of a string; supports distinct-substring counts and occurrence queries.</p>
+<p>When to use: Substring frequency/occurrence queries, number of distinct substrings, longest common substring problems.</p>
+<p>Complexity: Build O(n) (amortized), memory O(n * alphabet factor).</p>
+<p>Pitfalls: Watch memory for large alphabets; avoid storing large maps per state for tight memory budgets.</p>
+<h1 id="suffix-automaton-1">Suffix Automaton</h1>
+<p>One-line: Compact automaton that represents all substrings of a string; supports distinct-substring counts and occurrence queries.</p>
+<p>When to use: Substring frequency/occurrence queries, number of distinct substrings, longest common substring problems.</p>
+<p>Complexity: Build O(n) (amortized), memory O(n * alphabet factor).</p>
+<p>Pitfalls: Watch memory for large alphabets; avoid storing large maps per state for tight memory budgets.</p>
+<p>Template (C++):</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">SA</span> {
+  <span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span> { <span class="hljs-type">int</span> link, len; unordered_map&lt;<span class="hljs-type">char</span>,<span class="hljs-type">int</span>&gt; next; };
+  vector&lt;Node&gt; st; <span class="hljs-type">int</span> last=<span class="hljs-number">0</span>;
+  <span class="hljs-built_in">SA</span>(<span class="hljs-type">int</span> n=<span class="hljs-number">0</span>){ st.<span class="hljs-built_in">reserve</span>(<span class="hljs-number">2</span>*n); st.<span class="hljs-built_in">push_back</span>({<span class="hljs-number">-1</span>,<span class="hljs-number">0</span>,{}}); }
+  <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">extend</span><span class="hljs-params">(<span class="hljs-type">char</span> c)</span></span>{
+    <span class="hljs-type">int</span> cur = st.<span class="hljs-built_in">size</span>(); st.<span class="hljs-built_in">push_back</span>({<span class="hljs-number">0</span>, st[last].len<span class="hljs-number">+1</span>, {}});
+    <span class="hljs-type">int</span> p = last;
+    <span class="hljs-keyword">for</span>(; p!=<span class="hljs-number">-1</span> &amp;&amp; !st[p].next.<span class="hljs-built_in">count</span>(c); p=st[p].link) st[p].next[c]=cur;
+    <span class="hljs-keyword">if</span>(p==<span class="hljs-number">-1</span>) st[cur].link=<span class="hljs-number">0</span>;
+    <span class="hljs-keyword">else</span>{
+      <span class="hljs-type">int</span> q = st[p].next[c];
+      <span class="hljs-keyword">if</span>(st[p].len<span class="hljs-number">+1</span> == st[q].len) st[cur].link = q;
+      <span class="hljs-keyword">else</span>{
+        <span class="hljs-type">int</span> clone = st.<span class="hljs-built_in">size</span>(); st.<span class="hljs-built_in">push_back</span>(st[q]);
+        st[clone].len = st[p].len<span class="hljs-number">+1</span>;
+        <span class="hljs-keyword">for</span>(; p!=<span class="hljs-number">-1</span> &amp;&amp; st[p].next[c]==q; p=st[p].link) st[p].next[c]=clone;
+        st[q].link = st[cur].link = clone;
+      }
+    }
+    last = cur;
+  }
+};
+</code></pre>
+<p>Tips: For counting occurrences, propagate end-pos counts from longer to shorter states (topological by len).</p>
+</div>
+<div class="section" id="topic_topic_trie"><div class="topic-title"><strong>TRIE</strong></div><h1 id="trie-prefix-tree">Trie (prefix tree)</h1>
+<p>Short: tree storing strings by characters along edges. Useful for prefix queries, auto-complete, and Aho-Corasick base.</p>
+<p>When to use: many strings with common prefixes, dictionary lookups, multi-pattern search base.</p>
+<p>Complexity: insert/search O(length) per string.</p>
+<p>Pitfalls:</p>
+<ul>
+<li>Memory heavy for large alphabets; compress with maps or vectors with alphabet mapping.</li>
+</ul>
+<p>Compact C++ template (lowercase a-z):</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span>{ <span class="hljs-type">int</span> next[<span class="hljs-number">26</span>]; <span class="hljs-type">bool</span> leaf=<span class="hljs-literal">false</span>; <span class="hljs-built_in">Node</span>(){ <span class="hljs-built_in">fill</span>(next,next<span class="hljs-number">+26</span>,<span class="hljs-number">-1</span>); } };
+<span class="hljs-function">vector&lt;Node&gt; <span class="hljs-title">trie</span><span class="hljs-params">(<span class="hljs-number">1</span>)</span></span>;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">insert</span><span class="hljs-params">(<span class="hljs-type">const</span> string&amp; s)</span></span>{ <span class="hljs-type">int</span> v=<span class="hljs-number">0</span>; <span class="hljs-keyword">for</span>(<span class="hljs-type">char</span> ch: s){ <span class="hljs-type">int</span> c=ch-<span class="hljs-string">&#x27;a&#x27;</span>; <span class="hljs-keyword">if</span>(trie[v].next[c]==<span class="hljs-number">-1</span>){ trie[v].next[c]=trie.<span class="hljs-built_in">size</span>(); trie.<span class="hljs-built_in">emplace_back</span>(); } v=trie[v].next[c]; } trie[v].leaf=<span class="hljs-literal">true</span>; }
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">find_str</span><span class="hljs-params">(<span class="hljs-type">const</span> string&amp; s)</span></span>{ <span class="hljs-type">int</span> v=<span class="hljs-number">0</span>; <span class="hljs-keyword">for</span>(<span class="hljs-type">char</span> ch:s){ <span class="hljs-type">int</span> c=ch-<span class="hljs-string">&#x27;a&#x27;</span>; <span class="hljs-keyword">if</span>(trie[v].next[c]==<span class="hljs-number">-1</span>) <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>; v=trie[v].next[c]; } <span class="hljs-keyword">return</span> trie[v].leaf; }
+</code></pre>
+<p>Tips:</p>
+<ul>
+<li>Tip1: For large alphabets use <code>unordered_map&lt;char,int&gt;</code> per node or compress alphabet.</li>
+<li>Tip2: Aho-Corasick builds failure links on trie for multi-pattern matching.</li>
+</ul>
+</div>
+</div>
+</body></html>

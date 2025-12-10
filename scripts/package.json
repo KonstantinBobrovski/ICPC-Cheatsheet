@@ -1,0 +1,15 @@
+{
+  "name": "tdr-builder",
+  "version": "1.0.0",
+  "description": "Build TDR two-column PDF from topic markdown using Puppeteer",
+  "main": "build_trd_js.js",
+  "scripts": {
+    "build": "node build_trd_js.js",
+    "build:no-run": "node build_trd_js.js --no-run"
+  },
+  "dependencies": {
+    "marked": "^5.1.1",
+    "highlight.js": "^11.8.0",
+    "puppeteer": "^21.3.8"
+  }
+}
