@@ -44,22 +44,26 @@ function mdToHtml(mdPaths){
   const head = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TDR — Contest Cheatsheet</title>
 <style>
-body{font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:#111; font-size:11.5pt;}
+body{font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:#111; font-size:11.5pt; margin:0; padding:0;}
 /* Make the TOC page compact so it doesn't consume excessive vertical space */
-.toc{max-width:1200px; margin:6mm auto 4mm; padding:4mm 8mm;}
-.toc h1{font-size:16pt; margin-bottom:3mm}
-.toc p{font-size:11pt; margin-bottom:4mm}
-.toc ul{margin-left:1rem}
-.container{column-count:2; column-gap:2rem; max-width:1200px; margin:6mm auto;}
-h1,h2,h3{break-inside:avoid;}
-pre{background:#f6f8fa; padding:0.5rem; border-radius:4px; overflow:auto; font-size:9.25pt}
-code{font-family: monospace;}
-.topic-title{font-size:11.5pt; font-weight:600; margin-top:0.4rem; margin-bottom:0.2rem;}
-.meta{font-size:8.5pt; color:#666; margin-bottom:0.2rem}
-.section{break-inside:avoid-column; margin-bottom:0.6rem}
-@media print{ .container{ column-break-inside: avoid; } .toc{page-break-after:always;} }
-/* ensure TOC doesn't flow into columns */
-.toc *{break-inside:avoid;}
+.toc{max-width:1200px; margin:6mm auto 0; padding:4mm 8mm; page-break-after:always;}
+.toc h1{font-size:16pt; margin:0 0 3mm 0}
+.toc p{font-size:11pt; margin-bottom:2mm}
+.toc ul{margin:0 0 0 1rem; padding:0}
+.toc li{margin:1mm 0}
+.container{column-count:2; column-gap:1.5rem; max-width:1200px; margin:0 auto; padding:0 8mm;}
+h1,h2,h3{break-inside:avoid; margin-bottom:0.3rem}
+h1{font-size:12pt}
+h2{font-size:11pt}
+h3{font-size:10.5pt}
+pre{background:#f6f8fa; padding:0.4rem; border-radius:3px; overflow:auto; font-size:8.75pt; margin:0.3rem 0}
+code{font-family: monospace; font-size:9pt}
+p{margin:0.2rem 0}
+ul,ol{margin:0.2rem 0 0.2rem 1rem; padding:0}
+li{margin:0.1rem 0}
+.topic-title{font-size:11pt; font-weight:600; margin:0.3rem 0 0.1rem 0;}
+.meta{font-size:8pt; color:#666; margin:0.1rem 0}
+.section{break-inside:avoid-column; margin-bottom:0.4rem}
 </style>
 </head><body>`;
 
@@ -158,7 +162,7 @@ async function build(output='TDR_two_column_js.pdf', noRun=false){
     path: path.join(DIST_DIR, output),
     format: 'A4',
     printBackground: true,
-    margin: {top:'18mm', right:'10mm', bottom:'12mm', left:'10mm'},
+    margin: {top:'14mm', right:'8mm', bottom:'10mm', left:'8mm'},
     displayHeaderFooter: true,
     headerTemplate: headerTemplate,
     footerTemplate: '<div></div>',
