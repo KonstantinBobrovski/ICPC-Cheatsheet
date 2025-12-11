@@ -32,3 +32,5 @@
 31. Geometry Basics — Fundamental geometric predicates: point-in-polygon (ray casting), line segment intersection, closest point queries.
 32. Coordinate Compression — Map large coordinate values to small indices while preserving order; enables efficient sparse algorithms.
 33. Two Pointers / Sliding Window — Linear-time traversal technique for subarray/substring problems; maintain window invariants.
+34. STL Containers & Usage — Reference for vector, deque, set, map, unordered_map, priority_queue; operations, complexity, and gotchas.
+35. STL Algorithms — Essential algorithms: sort, binary search (lower_bound/upper_bound), next_permutation, partition, find_if, transform.

@@ -17,11 +17,11 @@
   },
   {
     "id": "topic_topic_CoordinateCompression",
-    "page": 4
+    "page": 5
   },
   {
     "id": "topic_topic_DSU",
-    "page": 5
+    "page": 6
   },
   {
     "id": "topic_topic_Dijkstra",
@@ -41,7 +41,7 @@
   },
   {
     "id": "topic_topic_Knapsack",
-    "page": 9
+    "page": 10
   },
   {
     "id": "topic_topic_LCA",
@@ -60,71 +60,79 @@
     "page": 13
   },
   {
-    "id": "topic_topic_Toposort",
+    "id": "topic_topic_STLAlgorithms",
     "page": 13
   },
   {
-    "id": "topic_topic_TwoPointers",
+    "id": "topic_topic_STLContainers",
     "page": 14
+  },
+  {
+    "id": "topic_topic_Toposort",
+    "page": 2
+  },
+  {
+    "id": "topic_topic_TwoPointers",
+    "page": 2
   },
   {
     "id": "topic_topic_UnionIntervals",
-    "page": 2
-  },
-  {
-    "id": "topic_topic_ZAlgorithm",
-    "page": 2
-  },
-  {
-    "id": "topic_topic_bitset",
     "page": 3
   },
   {
-    "id": "topic_topic_erase_remove",
+    "id": "topic_topic_ZAlgorithm",
     "page": 4
   },
   {
-    "id": "topic_topic_hashing",
-    "page": 4
-  },
-  {
-    "id": "topic_topic_mo",
+    "id": "topic_topic_bitset",
     "page": 5
   },
   {
-    "id": "topic_topic_persistent_segtree",
+    "id": "topic_topic_erase_remove",
     "page": 6
   },
   {
-    "id": "topic_topic_radix",
+    "id": "topic_topic_hashing",
+    "page": 6
+  },
+  {
+    "id": "topic_topic_mo",
     "page": 7
   },
   {
-    "id": "topic_topic_segment_tree_dynamic",
-    "page": 8
+    "id": "topic_topic_persistent_segtree",
+    "page": 7
   },
   {
-    "id": "topic_topic_segment_tree_static",
+    "id": "topic_topic_radix",
     "page": 9
   },
   {
+    "id": "topic_topic_segment_tree_dynamic",
+    "page": 10
+  },
+  {
+    "id": "topic_topic_segment_tree_static",
+    "page": 10
+  },
+  {
     "id": "topic_topic_sparse_table",
-    "page": 10
-  },
-  {
-    "id": "topic_topic_suffix_array",
-    "page": 10
-  },
-  {
-    "id": "topic_topic_suffix_automaton",
     "page": 11
   },
   {
-    "id": "topic_topic_treap_rope",
+    "id": "topic_topic_suffix_array",
     "page": 12
   },
   {
-    "id": "topic_topic_trie",
+    "id": "topic_topic_suffix_automaton",
+    "page": 13
+  },
+  {
+    "id": "topic_topic_treap_rope",
     "page": 14
+  },
+  {
+    "id": "topic_topic_trie",
+    "page": 16
   }
 ]

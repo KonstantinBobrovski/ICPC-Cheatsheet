@@ -58,6 +58,8 @@ li{margin:0.1rem 0}
 <li>Geometry Basics — Fundamental geometric predicates: point-in-polygon (ray casting), line segment intersection, closest point queries.</li>
 <li>Coordinate Compression — Map large coordinate values to small indices while preserving order; enables efficient sparse algorithms.</li>
 <li>Two Pointers / Sliding Window — Linear-time traversal technique for subarray/substring problems; maintain window invariants.</li>
+<li>STL Containers &amp; Usage — Reference for vector, deque, set, map, unordered_map, priority_queue; operations, complexity, and gotchas.</li>
+<li>STL Algorithms — Essential algorithms: sort, binary search (lower_bound/upper_bound), next_permutation, partition, find_if, transform.</li>
 </ol>
 </div>
 <div class="container">
@@ -501,6 +503,76 @@ cout.<span class="hljs-built_in">setf</span>(std::ios::fixed); cout&lt;&lt;<span
 <ul>
 <li>Tip1: Use bit tricks to iterate submasks: for(int s=mask; s; s=(s-1)&amp;mask) { ... } and include s=0 if needed.</li>
 <li>Tip2: For convolution on subsets consider FWHT (subset convolution is heavier).</li>
+</ul>
+</div>
+<div class="section" id="topic_topic_STLAlgorithms"><div class="topic-title"><strong>STLALGORITHMS</strong></div><h1 id="stl-algorithms--sorting-searching-and-transformations">STL Algorithms — sorting, searching, and transformations</h1>
+<p>Short: essential STL algorithms: sort, binary search (lower_bound/upper_bound), next_permutation, accumulate, transform, find_if, partition.</p>
+<p>When to use: sorting/searching tasks, generating permutations, filtering/transforming containers.</p>
+<p>Complexity: sort O(n log n), binary search O(log n), permutation O(n), transform O(n).</p>
+<p>Pitfalls:</p>
+<ul>
+<li>Binary search requires sorted input; verify before calling lower_bound/upper_bound.</li>
+<li>next_permutation modifies the container and returns false when reaching the last permutation.</li>
+<li>Comparing custom objects with sort requires a comparator; default uses <code>&lt;</code> operator.</li>
+</ul>
+<p>Compact C++ template:</p>
+<pre><code class="language-cpp"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-comment">// Sort in descending order</span>
+<span class="hljs-built_in">sort</span>(arr.<span class="hljs-built_in">begin</span>(), arr.<span class="hljs-built_in">end</span>(), <span class="hljs-built_in">greater</span>&lt;<span class="hljs-type">int</span>&gt;());
+<span class="hljs-comment">// Binary search</span>
+<span class="hljs-keyword">auto</span> it = <span class="hljs-built_in">lower_bound</span>(arr.<span class="hljs-built_in">begin</span>(), arr.<span class="hljs-built_in">end</span>(), x); <span class="hljs-comment">// first &gt;= x</span>
+<span class="hljs-keyword">auto</span> it2 = <span class="hljs-built_in">upper_bound</span>(arr.<span class="hljs-built_in">begin</span>(), arr.<span class="hljs-built_in">end</span>(), x); <span class="hljs-comment">// first &gt; x</span>
+<span class="hljs-comment">// Find first element satisfying condition</span>
+<span class="hljs-keyword">auto</span> pos = <span class="hljs-built_in">find_if</span>(arr.<span class="hljs-built_in">begin</span>(), arr.<span class="hljs-built_in">end</span>(), [](<span class="hljs-type">int</span> x) { <span class="hljs-keyword">return</span> x &gt; <span class="hljs-number">5</span>; });
+<span class="hljs-comment">// Count elements satisfying condition</span>
+<span class="hljs-type">int</span> cnt = <span class="hljs-built_in">count_if</span>(arr.<span class="hljs-built_in">begin</span>(), arr.<span class="hljs-built_in">end</span>(), [](<span class="hljs-type">int</span> x) { <span class="hljs-keyword">return</span> x % <span class="hljs-number">2</span> == <span class="hljs-number">0</span>; });
+<span class="hljs-comment">// Prefix sum using transform</span>
+<span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">prefix</span><span class="hljs-params">(arr.size())</span></span>;
+<span class="hljs-built_in">partial_sum</span>(arr.<span class="hljs-built_in">begin</span>(), arr.<span class="hljs-built_in">end</span>(), prefix.<span class="hljs-built_in">begin</span>());
+<span class="hljs-comment">// Next permutation</span>
+<span class="hljs-keyword">do</span> { <span class="hljs-comment">/* process permutation */</span> } <span class="hljs-keyword">while</span> (<span class="hljs-built_in">next_permutation</span>(arr.<span class="hljs-built_in">begin</span>(), arr.<span class="hljs-built_in">end</span>()));
+<span class="hljs-comment">// Partition: move all satisfying elements to front</span>
+<span class="hljs-keyword">auto</span> mid = <span class="hljs-built_in">partition</span>(arr.<span class="hljs-built_in">begin</span>(), arr.<span class="hljs-built_in">end</span>(), [](<span class="hljs-type">int</span> x) { <span class="hljs-keyword">return</span> x &gt; <span class="hljs-number">5</span>; });
+</code></pre>
+<p>Tips:</p>
+<ul>
+<li>Tip1: Use lower_bound + upper_bound to find range of equal elements; difference gives count.</li>
+<li>Tip2: For custom comparators on pairs, sort by first then second: <code>[](pair&lt;int,int&gt; a, pair&lt;int,int&gt; b){ return a.first != b.first ? a.first &lt; b.first : a.second &lt; b.second; }</code>.</li>
+<li>Tip3: stable_sort preserves relative order of equal elements; slightly slower than sort but useful when needed.</li>
+</ul>
+</div>
+<div class="section" id="topic_topic_STLContainers"><div class="topic-title"><strong>STLCONTAINERS</strong></div><h1 id="stl-containers--usage--choosing-and-using-the-right-container">STL Containers &amp; Usage — choosing and using the right container</h1>
+<p>Short: reference for vector, deque, set, map, unordered_map, priority_queue; operations, complexity, and common pitfalls.</p>
+<p>When to use: every competitive programming problem; select container based on required operations.</p>
+<p>Complexity: See operations below; hash-based containers average O(1), tree-based O(log n).</p>
+<p>Pitfalls:</p>
+<ul>
+<li>Erasing from vector/deque invalidates iterators; use erase-remove idiom or iterate carefully.</li>
+<li>unordered_map/set can have hash collisions causing O(n) worst-case; use map if worst-case matters.</li>
+<li>priority_queue is max-heap by default; use <code>greater&lt;int&gt;()</code> for min-heap.</li>
+</ul>
+<p>Compact C++ template:</p>
+<pre><code class="language-cpp"><span class="hljs-comment">// Vector: dynamic array, fast random access, slow erase middle</span>
+vector&lt;<span class="hljs-type">int</span>&gt; v; v.<span class="hljs-built_in">push_back</span>(x); v.<span class="hljs-built_in">pop_back</span>(); v[i]; v.<span class="hljs-built_in">size</span>(); <span class="hljs-built_in">sort</span>(v.<span class="hljs-built_in">begin</span>(), v.<span class="hljs-built_in">end</span>());
+<span class="hljs-comment">// Deque: fast front/back operations</span>
+deque&lt;<span class="hljs-type">int</span>&gt; dq; dq.<span class="hljs-built_in">push_back</span>(x); dq.<span class="hljs-built_in">push_front</span>(x); dq.<span class="hljs-built_in">pop_back</span>(); dq.<span class="hljs-built_in">pop_front</span>();
+<span class="hljs-comment">// Set: ordered, unique elements, O(log n) insert/find/erase</span>
+set&lt;<span class="hljs-type">int</span>&gt; s; s.<span class="hljs-built_in">insert</span>(x); s.<span class="hljs-built_in">erase</span>(x); <span class="hljs-keyword">auto</span> it = s.<span class="hljs-built_in">find</span>(x); <span class="hljs-comment">// returns end() if not found</span>
+<span class="hljs-comment">// Map: key-value pairs, ordered by key, O(log n) operations</span>
+map&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt; m; m[key] = val; m.<span class="hljs-built_in">erase</span>(key); <span class="hljs-keyword">if</span> (m.<span class="hljs-built_in">count</span>(key)) {...}
+<span class="hljs-comment">// Unordered_map: hash-based, faster average but O(n) worst-case</span>
+unordered_map&lt;<span class="hljs-type">int</span>, <span class="hljs-type">int</span>&gt; um; um[key] = val; <span class="hljs-keyword">auto</span> it = um.<span class="hljs-built_in">find</span>(key);
+<span class="hljs-comment">// Priority queue (max-heap by default)</span>
+priority_queue&lt;<span class="hljs-type">int</span>&gt; pq; pq.<span class="hljs-built_in">push</span>(x); <span class="hljs-type">int</span> top = pq.<span class="hljs-built_in">top</span>(); pq.<span class="hljs-built_in">pop</span>();
+priority_queue&lt;<span class="hljs-type">int</span>, vector&lt;<span class="hljs-type">int</span>&gt;, greater&lt;<span class="hljs-type">int</span>&gt;&gt; minpq; <span class="hljs-comment">// min-heap</span>
+<span class="hljs-comment">// Multiset/multimap: allow duplicate keys</span>
+multiset&lt;<span class="hljs-type">int</span>&gt; ms; ms.<span class="hljs-built_in">insert</span>(x); <span class="hljs-keyword">auto</span> range = ms.<span class="hljs-built_in">equal_range</span>(x); <span class="hljs-comment">// [first, last) with key x</span>
+</code></pre>
+<p>Tips:</p>
+<ul>
+<li>Tip1: Use vector for most cases; switch to set/map only if ordered access or O(log n) erase is needed.</li>
+<li>Tip2: For frequency counting, use map&lt;element, count&gt; or unordered_map for faster average.</li>
+<li>Tip3: When erasing from vector inside loop, use erase-remove idiom: <code>v.erase(remove_if(v.begin(), v.end(), pred), v.end())</code>.</li>
 </ul>
 </div>
 <div class="section" id="topic_topic_Toposort"><div class="topic-title"><strong>TOPOSORT</strong></div><h1 id="topological-sort">Topological Sort</h1>
