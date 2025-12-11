@@ -25,3 +25,10 @@
 24. Suffix Array — Suffix array construction (doubling) with Kasai LCP; useful for substring search and suffix-based queries.
 25. Persistent Segment Tree — Versioned segment tree for historical queries and rollback; point-update persistent tree template.
 26. Treap / Rope — Randomized BST (treap) and implicit-treap 'rope' for sequence operations: split/merge/insert/delete.
+27. LCA (Lowest Common Ancestor) — Find lowest common ancestor in tree using binary lifting; O(log n) per query after O(n log n) preprocessing.
+28. Z-Algorithm — Linear-time pattern matching using Z-array; alternative to KMP with similar complexity and applications.
+29. Manacher's Algorithm — Find all palindromic substrings in O(n) using center expansion with boundary memoization.
+30. Convex Hull — Compute convex hull of point set in O(n log n) using monotone chain or Graham scan.
+31. Geometry Basics — Fundamental geometric predicates: point-in-polygon (ray casting), line segment intersection, closest point queries.
+32. Coordinate Compression — Map large coordinate values to small indices while preserving order; enables efficient sparse algorithms.
+33. Two Pointers / Sliding Window — Linear-time traversal technique for subarray/substring problems; maintain window invariants.

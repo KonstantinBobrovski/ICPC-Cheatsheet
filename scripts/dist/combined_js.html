@@ -51,6 +51,13 @@ li{margin:0.1rem 0}
 <li>Suffix Array — Suffix array construction (doubling) with Kasai LCP; useful for substring search and suffix-based queries.</li>
 <li>Persistent Segment Tree — Versioned segment tree for historical queries and rollback; point-update persistent tree template.</li>
 <li>Treap / Rope — Randomized BST (treap) and implicit-treap &#39;rope&#39; for sequence operations: split/merge/insert/delete.</li>
+<li>LCA (Lowest Common Ancestor) — Find lowest common ancestor in tree using binary lifting; O(log n) per query after O(n log n) preprocessing.</li>
+<li>Z-Algorithm — Linear-time pattern matching using Z-array; alternative to KMP with similar complexity and applications.</li>
+<li>Manacher&#39;s Algorithm — Find all palindromic substrings in O(n) using center expansion with boundary memoization.</li>
+<li>Convex Hull — Compute convex hull of point set in O(n log n) using monotone chain or Graham scan.</li>
+<li>Geometry Basics — Fundamental geometric predicates: point-in-polygon (ray casting), line segment intersection, closest point queries.</li>
+<li>Coordinate Compression — Map large coordinate values to small indices while preserving order; enables efficient sparse algorithms.</li>
+<li>Two Pointers / Sliding Window — Linear-time traversal technique for subarray/substring problems; maintain window invariants.</li>
 </ol>
 </div>
 <div class="container">
@@ -122,6 +129,78 @@ cout.<span class="hljs-built_in">setf</span>(std::ios::fixed); cout&lt;&lt;<span
 <ul>
 <li>Tip1: For negative edges but no negative cycles repeated many times, use Johnson&#39;s reweighting with Dijkstra.</li>
 <li>Tip2: If you need to find nodes affected by negative cycles, propagate <code>neg</code> via BFS on graph.</li>
+</ul>
+</div>
+<div class="section" id="topic_topic_ConvexHull"><div class="topic-title"><strong>CONVEXHULL</strong></div><h1 id="convex-hull--graham-scan--monotone-chain">Convex Hull — Graham scan / Monotone chain</h1>
+<p>Short: compute the convex hull of a point set in O(n log n) using sorted points and angle sweep.</p>
+<p>When to use: computational geometry, polygon containment, extremal point queries.</p>
+<p>Complexity: O(n log n) for sorting, O(n) for hull construction.</p>
+<p>Pitfalls:</p>
+<ul>
+<li>Collinear points handling: decide whether to include them (affects output size).</li>
+<li>Ensure consistent orientation (clockwise or counter-clockwise); cross product sign determines turn direction.</li>
+<li>2D cross product: (p2-p1) × (p3-p1) = (p2.x-p1.x)<em>(p3.y-p1.y) - (p2.y-p1.y)</em>(p3.x-p1.x).</li>
+</ul>
+<p>Compact C++ template:</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Point</span> { <span class="hljs-type">long</span> <span class="hljs-type">long</span> x, y; };
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">cross</span><span class="hljs-params">(Point o, Point a, Point b)</span> </span>{
+  <span class="hljs-keyword">return</span> (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+}
+<span class="hljs-function">vector&lt;Point&gt; <span class="hljs-title">convexHull</span><span class="hljs-params">(vector&lt;Point&gt; p)</span> </span>{
+  <span class="hljs-type">int</span> n = p.<span class="hljs-built_in">size</span>(), k = <span class="hljs-number">0</span>;
+  <span class="hljs-keyword">if</span> (n &lt;= <span class="hljs-number">3</span>) <span class="hljs-keyword">return</span> p;
+  <span class="hljs-built_in">sort</span>(p.<span class="hljs-built_in">begin</span>(), p.<span class="hljs-built_in">end</span>(), [](Point a, Point b) { <span class="hljs-keyword">return</span> a.x &lt; b.x || (a.x == b.x &amp;&amp; a.y &lt; b.y); });
+  <span class="hljs-function">vector&lt;Point&gt; <span class="hljs-title">h</span><span class="hljs-params">(<span class="hljs-number">2</span> * n)</span></span>;
+  <span class="hljs-comment">// Lower hull</span>
+  <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) {
+    <span class="hljs-keyword">while</span> (k &gt;= <span class="hljs-number">2</span> &amp;&amp; <span class="hljs-built_in">cross</span>(h[k<span class="hljs-number">-2</span>], h[k<span class="hljs-number">-1</span>], p[i]) &lt;= <span class="hljs-number">0</span>) k--;
+    h[k++] = p[i];
+  }
+  <span class="hljs-comment">// Upper hull</span>
+  <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = n - <span class="hljs-number">2</span>, t = k + <span class="hljs-number">1</span>; i &gt;= <span class="hljs-number">0</span>; i--) {
+    <span class="hljs-keyword">while</span> (k &gt;= t &amp;&amp; <span class="hljs-built_in">cross</span>(h[k<span class="hljs-number">-2</span>], h[k<span class="hljs-number">-1</span>], p[i]) &lt;= <span class="hljs-number">0</span>) k--;
+    h[k++] = p[i];
+  }
+  h.<span class="hljs-built_in">resize</span>(k - <span class="hljs-number">1</span>); <span class="hljs-keyword">return</span> h;
+}
+</code></pre>
+<p>Tips:</p>
+<ul>
+<li>Tip1: Use <code>&lt;=</code> in cross product check to exclude collinear points; use <code>&lt;</code> to include them.</li>
+<li>Tip2: Resulting hull is counter-clockwise; reverse if clockwise needed.</li>
+<li>Tip3: For monotone chain variant, build lower hull then upper hull separately.</li>
+</ul>
+</div>
+<div class="section" id="topic_topic_CoordinateCompression"><div class="topic-title"><strong>COORDINATECOMPRESSION</strong></div><h1 id="coordinate-compression--mapping-large-ranges-to-small">Coordinate Compression — mapping large ranges to small</h1>
+<p>Short: map large coordinate values to small indices (1 to k) while preserving relative order; enables sparse storage and efficient algorithms on dense-indexed structures.</p>
+<p>When to use: large coordinate ranges, sparse 2D problems, segment tree on coordinate axes.</p>
+<p>Complexity: O(n log n) for sorting and mapping, O(1) per coordinate lookup after compression.</p>
+<p>Pitfalls:</p>
+<ul>
+<li>Preserve relative order of coordinates; use stable sort or handle ties carefully.</li>
+<li>When compressing multiple dimensions independently, ensure consistency in indexing.</li>
+<li>Remember to map back to original coordinates when outputting results.</li>
+</ul>
+<p>Compact C++ template:</p>
+<pre><code class="language-cpp"><span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">compress</span><span class="hljs-params">(<span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp; coords)</span> </span>{
+  vector&lt;<span class="hljs-type">int</span>&gt; sorted_coords = coords;
+  <span class="hljs-built_in">sort</span>(sorted_coords.<span class="hljs-built_in">begin</span>(), sorted_coords.<span class="hljs-built_in">end</span>());
+  sorted_coords.<span class="hljs-built_in">erase</span>(<span class="hljs-built_in">unique</span>(sorted_coords.<span class="hljs-built_in">begin</span>(), sorted_coords.<span class="hljs-built_in">end</span>()), sorted_coords.<span class="hljs-built_in">end</span>());
+  
+  <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">compressed</span><span class="hljs-params">(coords.size())</span></span>;
+  <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; coords.<span class="hljs-built_in">size</span>(); i++) {
+    compressed[i] = <span class="hljs-built_in">lower_bound</span>(sorted_coords.<span class="hljs-built_in">begin</span>(), sorted_coords.<span class="hljs-built_in">end</span>(), coords[i]) - sorted_coords.<span class="hljs-built_in">begin</span>() + <span class="hljs-number">1</span>;
+  }
+  <span class="hljs-keyword">return</span> compressed;
+}
+<span class="hljs-comment">// Example: coords = [1000000, 50, 1000000, 100] -&gt; compressed = [3, 1, 3, 2]</span>
+<span class="hljs-comment">// Mapping: 50-&gt;1, 100-&gt;2, 1000000-&gt;3</span>
+</code></pre>
+<p>Tips:</p>
+<ul>
+<li>Tip1: For 2D problems, compress x and y separately; handle duplicate coordinates by unique().</li>
+<li>Tip2: When combining coordinate compression with events (add/remove), sort events by compressed coordinate.</li>
+<li>Tip3: Store original-to-compressed and compressed-to-original mappings for query-answer conversion.</li>
 </ul>
 </div>
 <div class="section" id="topic_topic_DSU"><div class="topic-title"><strong>DSU</strong></div><h1 id="disjoint-set-union-dsu--union-find">Disjoint Set Union (DSU / Union-Find)</h1>
@@ -207,6 +286,49 @@ cout.<span class="hljs-built_in">setf</span>(std::ios::fixed); cout&lt;&lt;<span
 <li>Tip3: Implement range-add/point-get with two BITs when needed.</li>
 </ul>
 </div>
+<div class="section" id="topic_topic_GeometryBasics"><div class="topic-title"><strong>GEOMETRYBASICS</strong></div><h1 id="geometry-basics--point-in-polygon-line-intersection">Geometry Basics — point-in-polygon, line intersection</h1>
+<p>Short: fundamental geometric predicates: point in polygon (ray casting), line segment intersection, closest point on segment.</p>
+<p>When to use: polygon containment queries, segment intersection detection, geometry problem primitives.</p>
+<p>Complexity: O(n) for point-in-polygon on n-vertex polygon; O(1) for segment intersection.</p>
+<p>Pitfalls:</p>
+<ul>
+<li>Use long long or high precision for geometric calculations to avoid floating-point errors.</li>
+<li>Ray casting must handle edge cases: point on boundary, ray parallel to edge.</li>
+<li>Orientation test (cross product) determines left/right; use consistent signs.</li>
+</ul>
+<p>Compact C++ template:</p>
+<pre><code class="language-cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">Point</span> { <span class="hljs-type">long</span> <span class="hljs-type">long</span> x, y; };
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">cross</span><span class="hljs-params">(Point a, Point b, Point c)</span> </span>{ <span class="hljs-keyword">return</span> (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x); }
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">pointInConvexPolygon</span><span class="hljs-params">(Point p, vector&lt;Point&gt;&amp; poly)</span> </span>{
+  <span class="hljs-type">int</span> n = poly.<span class="hljs-built_in">size</span>();
+  <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) {
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> cp = <span class="hljs-built_in">cross</span>(poly[i], poly[(i<span class="hljs-number">+1</span>)%n], p);
+    <span class="hljs-keyword">if</span> (cp &lt; <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>; <span class="hljs-comment">// Assumes CCW polygon; change &lt; to &gt; for CW</span>
+  }
+  <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+}
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">onSegment</span><span class="hljs-params">(Point p, Point a, Point b)</span> </span>{
+  <span class="hljs-keyword">return</span> <span class="hljs-built_in">min</span>(a.x, b.x) &lt;= p.x &amp;&amp; p.x &lt;= <span class="hljs-built_in">max</span>(a.x, b.x) &amp;&amp;
+         <span class="hljs-built_in">min</span>(a.y, b.y) &lt;= p.y &amp;&amp; p.y &lt;= <span class="hljs-built_in">max</span>(a.y, b.y);
+}
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">segmentIntersect</span><span class="hljs-params">(Point a, Point b, Point c, Point d)</span> </span>{
+  <span class="hljs-type">long</span> <span class="hljs-type">long</span> c1 = <span class="hljs-built_in">cross</span>(a, b, c), c2 = <span class="hljs-built_in">cross</span>(a, b, d);
+  <span class="hljs-type">long</span> <span class="hljs-type">long</span> c3 = <span class="hljs-built_in">cross</span>(c, d, a), c4 = <span class="hljs-built_in">cross</span>(c, d, b);
+  <span class="hljs-keyword">if</span> ((c1 &gt; <span class="hljs-number">0</span> &amp;&amp; c2 &lt; <span class="hljs-number">0</span>) || (c1 &lt; <span class="hljs-number">0</span> &amp;&amp; c2 &gt; <span class="hljs-number">0</span>)) <span class="hljs-keyword">if</span> ((c3 &gt; <span class="hljs-number">0</span> &amp;&amp; c4 &lt; <span class="hljs-number">0</span>) || (c3 &lt; <span class="hljs-number">0</span> &amp;&amp; c4 &gt; <span class="hljs-number">0</span>)) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+  <span class="hljs-keyword">if</span> (c1 == <span class="hljs-number">0</span> &amp;&amp; <span class="hljs-built_in">onSegment</span>(c, a, b)) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+  <span class="hljs-keyword">if</span> (c2 == <span class="hljs-number">0</span> &amp;&amp; <span class="hljs-built_in">onSegment</span>(d, a, b)) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+  <span class="hljs-keyword">if</span> (c3 == <span class="hljs-number">0</span> &amp;&amp; <span class="hljs-built_in">onSegment</span>(a, c, d)) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+  <span class="hljs-keyword">if</span> (c4 == <span class="hljs-number">0</span> &amp;&amp; <span class="hljs-built_in">onSegment</span>(b, c, d)) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+  <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+}
+</code></pre>
+<p>Tips:</p>
+<ul>
+<li>Tip1: For point-in-polygon on non-convex polygons, use ray casting (horizontal ray from point, count boundary crossings).</li>
+<li>Tip2: Avoid floating-point division when possible; use cross products and integer arithmetic.</li>
+<li>Tip3: Combine segment intersection with binary search for closest intersection point.</li>
+</ul>
+</div>
 <div class="section" id="topic_topic_KMP"><div class="topic-title"><strong>KMP</strong></div><h1 id="knuthmorrispratt-kmp--string-searching">Knuth–Morris–Pratt (KMP) — string searching</h1>
 <p>Short: find occurrences of a pattern in text in O(n+m) by precomputing the prefix-function (pi).</p>
 <p>When to use: exact substring search, border computations, string automata.</p>
@@ -259,6 +381,36 @@ cout.<span class="hljs-built_in">setf</span>(std::ios::fixed); cout&lt;&lt;<span
 <li>Tip2: For small n (≤40) use meet-in-the-middle to enumerate subsets.</li>
 </ul>
 </div>
+<div class="section" id="topic_topic_LCA"><div class="topic-title"><strong>LCA</strong></div><h1 id="lowest-common-ancestor-lca--binary-lifting">Lowest Common Ancestor (LCA) — binary lifting</h1>
+<p>Short: find the lowest common ancestor of two nodes in a tree using binary lifting; O(log n) per query after O(n log n) preprocessing.</p>
+<p>When to use: tree LCA queries, distance queries on trees, tree path problems.</p>
+<p>Complexity: O(n log n) preprocessing, O(log n) per query.</p>
+<p>Pitfalls:</p>
+<ul>
+<li>Ensure depth is correctly computed during DFS.</li>
+<li>Handle 1-based vs 0-based indexing consistently.</li>
+<li>For multiple queries, binary lifting is faster than naive ancestor climbing.</li>
+</ul>
+<p>Compact C++ template:</p>
+<pre><code class="language-cpp"><span class="hljs-type">const</span> <span class="hljs-type">int</span> LOGN = <span class="hljs-number">20</span>; vector&lt;<span class="hljs-type">int</span>&gt; g[<span class="hljs-number">100005</span>]; <span class="hljs-type">int</span> up[<span class="hljs-number">100005</span>][LOGN], depth[<span class="hljs-number">100005</span>];
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dfs</span><span class="hljs-params">(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> p)</span></span>{ up[u][<span class="hljs-number">0</span>] = p; <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt; LOGN; i++) up[u][i] = up[up[u][i<span class="hljs-number">-1</span>]][i<span class="hljs-number">-1</span>];
+  <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> v : g[u]) <span class="hljs-keyword">if</span>(v != p) { depth[v] = depth[u] + <span class="hljs-number">1</span>; <span class="hljs-built_in">dfs</span>(v, u); }
+}
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">lca</span><span class="hljs-params">(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> v)</span></span>{ <span class="hljs-keyword">if</span>(depth[u] &lt; depth[v]) <span class="hljs-built_in">swap</span>(u, v);
+  <span class="hljs-type">int</span> diff = depth[u] - depth[v];
+  <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; LOGN; i++) <span class="hljs-keyword">if</span>((diff &gt;&gt; i) &amp; <span class="hljs-number">1</span>) u = up[u][i];
+  <span class="hljs-keyword">if</span>(u == v) <span class="hljs-keyword">return</span> u;
+  <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = LOGN - <span class="hljs-number">1</span>; i &gt;= <span class="hljs-number">0</span>; i--) <span class="hljs-keyword">if</span>(up[u][i] != up[v][i]) u = up[u][i], v = up[v][i];
+  <span class="hljs-keyword">return</span> up[u][<span class="hljs-number">0</span>];
+}
+</code></pre>
+<p>Tips:</p>
+<ul>
+<li>Tip1: Distance between u and v is depth[u] + depth[v] - 2*depth[lca(u,v)].</li>
+<li>Tip2: Combine with other tree properties (subtree sums) using path decomposition.</li>
+<li>Tip3: For large trees (n &gt; 10^5), use 2^20 arrays; adjust LOGN as needed.</li>
+</ul>
+</div>
 <div class="section" id="topic_topic_LIS"><div class="topic-title"><strong>LIS</strong></div><h1 id="longest-increasing-subsequence-lis--on-log-n">Longest Increasing Subsequence (LIS) — O(n log n)</h1>
 <p>Short: compute length (and optionally reconstruct) of the Longest Increasing Subsequence in O(n log n) using patience sorting / tails array.</p>
 <p>When to use: reorder / minimal moves problems, longest subsequence queries, transform-cost problems.</p>
@@ -290,6 +442,40 @@ cout.<span class="hljs-built_in">setf</span>(std::ios::fixed); cout&lt;&lt;<span
 <li>Tip1: For non-decreasing LIS allow equal values by using upper_bound instead.</li>
 <li>Tip2: Use coordinate compression when dealing with large values and additional BIT-based queries.</li>
 <li>Tip3: Keep both length-only and reconstruct templates in your cheatsheet.</li>
+</ul>
+</div>
+<div class="section" id="topic_topic_Manacher"><div class="topic-title"><strong>MANACHER</strong></div><h1 id="manachers-algorithm--finding-all-palindromes">Manacher&#39;s Algorithm — finding all palindromes</h1>
+<p>Short: find all palindromic substrings in O(n) using center expansion with memoization.</p>
+<p>When to use: longest palindromic substring, palindrome counting, palindrome-based problems.</p>
+<p>Complexity: O(n) time, O(n) space.</p>
+<p>Pitfalls:</p>
+<ul>
+<li>Inserting &#39;#&#39; between characters handles both odd/even-length palindromes uniformly.</li>
+<li>Index mapping: palindrome at position i in expanded string corresponds to length 2*len[i]-1 in original.</li>
+<li>Ensure boundary checks when expanding; avoid out-of-bounds access.</li>
+</ul>
+<p>Compact C++ template:</p>
+<pre><code class="language-cpp"><span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">manacher</span><span class="hljs-params">(<span class="hljs-type">const</span> string&amp; s)</span> </span>{
+  string t = <span class="hljs-string">&quot;#&quot;</span>;
+  <span class="hljs-keyword">for</span> (<span class="hljs-type">char</span> c : s) { t += c; t += <span class="hljs-string">&#x27;#&#x27;</span>; }
+  <span class="hljs-type">int</span> n = t.<span class="hljs-built_in">size</span>();
+  <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">p</span><span class="hljs-params">(n, <span class="hljs-number">0</span>)</span></span>;
+  <span class="hljs-type">int</span> center = <span class="hljs-number">0</span>, right = <span class="hljs-number">0</span>;
+  <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt; n; i++) {
+    <span class="hljs-keyword">if</span> (i &lt; right) p[i] = <span class="hljs-built_in">min</span>(right - i, p[<span class="hljs-number">2</span> * center - i]);
+    <span class="hljs-keyword">while</span> (i + p[i] + <span class="hljs-number">1</span> &lt; n &amp;&amp; t[i + p[i] + <span class="hljs-number">1</span>] == t[i - p[i] - <span class="hljs-number">1</span>]) p[i]++;
+    <span class="hljs-keyword">if</span> (i + p[i] &gt; right) { center = i; right = i + p[i]; }
+  }
+  <span class="hljs-keyword">return</span> p;
+}
+<span class="hljs-comment">// p[i] = radius of palindrome centered at i (in expanded string)</span>
+<span class="hljs-comment">// Palindrome spans [i-p[i], i+p[i]] in expanded string</span>
+</code></pre>
+<p>Tips:</p>
+<ul>
+<li>Tip1: In original string, odd-length palindrome at position i (expanded) has length p[2*i+1].</li>
+<li>Tip2: Store p values and later query longest by max(p[i]).</li>
+<li>Tip3: Combine with hashing for substring-based palindrome problems.</li>
 </ul>
 </div>
 <div class="section" id="topic_topic_SOS_DP"><div class="topic-title"><strong>SOS DP</strong></div><h1 id="sos--dp-over-subsets-bitmask-dp">SOS / DP over Subsets (bitmask DP)</h1>
@@ -344,6 +530,46 @@ cout.<span class="hljs-built_in">setf</span>(std::ios::fixed); cout&lt;&lt;<span
 <li>Tip2: Use topo order to DP over DAG nodes.</li>
 </ul>
 </div>
+<div class="section" id="topic_topic_TwoPointers"><div class="topic-title"><strong>TWOPOINTERS</strong></div><h1 id="two-pointers--sliding-window--linear-traversal">Two Pointers / Sliding Window — linear traversal</h1>
+<p>Short: maintain two pointers or a window on an array/string; advance both in a coordinated manner to solve range/subarray problems in linear time.</p>
+<p>When to use: subarray sum problems, substring matching, range queries on sorted data.</p>
+<p>Complexity: O(n) single pass; O(n log n) if binary search involved per iteration.</p>
+<p>Pitfalls:</p>
+<ul>
+<li>Ensure pointers never cross unintentionally; check loop conditions carefully.</li>
+<li>For unsorted data, two pointers may not work directly; preprocess if necessary.</li>
+<li>Distinct from binary search: two pointers are typically for finding ranges, not individual elements.</li>
+</ul>
+<p>Compact C++ template:</p>
+<pre><code class="language-cpp"><span class="hljs-comment">// Longest subarray with sum &lt;= target</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">longestSubarray</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; arr, <span class="hljs-type">int</span> target)</span> </span>{
+  <span class="hljs-type">int</span> left = <span class="hljs-number">0</span>, maxLen = <span class="hljs-number">0</span>, sum = <span class="hljs-number">0</span>;
+  <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> right = <span class="hljs-number">0</span>; right &lt; arr.<span class="hljs-built_in">size</span>(); right++) {
+    sum += arr[right];
+    <span class="hljs-keyword">while</span> (sum &gt; target &amp;&amp; left &lt;= right) sum -= arr[left++];
+    maxLen = <span class="hljs-built_in">max</span>(maxLen, right - left + <span class="hljs-number">1</span>);
+  }
+  <span class="hljs-keyword">return</span> maxLen;
+}
+<span class="hljs-comment">// Two pointers on sorted array: count pairs with sum = target</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">countPairs</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; arr, <span class="hljs-type">int</span> target)</span> </span>{
+  <span class="hljs-type">int</span> left = <span class="hljs-number">0</span>, right = arr.<span class="hljs-built_in">size</span>() - <span class="hljs-number">1</span>, count = <span class="hljs-number">0</span>;
+  <span class="hljs-keyword">while</span> (left &lt; right) {
+    <span class="hljs-type">int</span> sum = arr[left] + arr[right];
+    <span class="hljs-keyword">if</span> (sum == target) count++, left++, right--;
+    <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (sum &lt; target) left++;
+    <span class="hljs-keyword">else</span> right--;
+  }
+  <span class="hljs-keyword">return</span> count;
+}
+</code></pre>
+<p>Tips:</p>
+<ul>
+<li>Tip1: Use sliding window for contiguous subarrays; use two-pointer scan for 2-sum variants on sorted input.</li>
+<li>Tip2: Maintain invariants (e.g., sum &lt;= target) as pointers move; update aggregate values incrementally.</li>
+<li>Tip3: Combine with hash map for substring problems (e.g., longest substring with k distinct characters).</li>
+</ul>
+</div>
 <div class="section" id="topic_topic_UnionIntervals"><div class="topic-title"><strong>UNIONINTERVALS</strong></div><h1 id="union-of-intervals--sweep-line">Union of Intervals / Sweep Line</h1>
 <p>Short: compute union length, count overlaps, or process interval events using sweep-line (sort endpoints and sweep with counters).</p>
 <p>When to use: interval coverage, active segments, scheduling conflicts, measure union length.</p>
@@ -364,6 +590,43 @@ cout.<span class="hljs-built_in">setf</span>(std::ios::fixed); cout&lt;&lt;<span
 <ul>
 <li>Tip1: Use coordinate compression + segment tree for dynamic interval union queries.</li>
 <li>Tip2: Use event array of (x, type) where type=+1 for start, -1 for end to count overlaps.</li>
+</ul>
+</div>
+<div class="section" id="topic_topic_ZAlgorithm"><div class="topic-title"><strong>ZALGORITHM</strong></div><h1 id="z-algorithm--linear-pattern-matching">Z-Algorithm — linear pattern matching</h1>
+<p>Short: compute Z-array (longest substring match with prefix) in O(n); alternative to KMP for substring search.</p>
+<p>When to use: pattern matching, finding all occurrences of pattern in text, prefix matching problems.</p>
+<p>Complexity: O(n + m) where n = text length, m = pattern length.</p>
+<p>Pitfalls:</p>
+<ul>
+<li>Z-array is 0-indexed; be careful with boundary conditions.</li>
+<li>When matching pattern in text, use pattern + &#39;$&#39; + text as input string.</li>
+<li>Z[0] is often set to 0 or left undefined; avoid using it.</li>
+</ul>
+<p>Compact C++ template:</p>
+<pre><code class="language-cpp"><span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">z_algorithm</span><span class="hljs-params">(<span class="hljs-type">const</span> string&amp; s)</span> </span>{
+  <span class="hljs-type">int</span> n = s.<span class="hljs-built_in">size</span>(); <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">z</span><span class="hljs-params">(n)</span></span>;
+  <span class="hljs-type">int</span> l = <span class="hljs-number">0</span>, r = <span class="hljs-number">0</span>;
+  <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>; i &lt; n; i++) {
+    <span class="hljs-keyword">if</span> (i &lt;= r) z[i] = <span class="hljs-built_in">min</span>(r - i + <span class="hljs-number">1</span>, z[i - l]);
+    <span class="hljs-keyword">while</span> (i + z[i] &lt; n &amp;&amp; s[z[i]] == s[i + z[i]]) z[i]++;
+    <span class="hljs-keyword">if</span> (i + z[i] - <span class="hljs-number">1</span> &gt; r) l = i, r = i + z[i] - <span class="hljs-number">1</span>;
+  }
+  <span class="hljs-keyword">return</span> z;
+}
+<span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">z_search</span><span class="hljs-params">(<span class="hljs-type">const</span> string&amp; text, <span class="hljs-type">const</span> string&amp; pattern)</span> </span>{
+  string s = pattern + <span class="hljs-string">&quot;$&quot;</span> + text;
+  <span class="hljs-keyword">auto</span> z = <span class="hljs-built_in">z_algorithm</span>(s);
+  vector&lt;<span class="hljs-type">int</span>&gt; occ;
+  <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = pattern.<span class="hljs-built_in">size</span>() + <span class="hljs-number">1</span>; i &lt; s.<span class="hljs-built_in">size</span>(); i++)
+    <span class="hljs-keyword">if</span> (z[i] == pattern.<span class="hljs-built_in">size</span>()) occ.<span class="hljs-built_in">push_back</span>(i - pattern.<span class="hljs-built_in">size</span>() - <span class="hljs-number">1</span>);
+  <span class="hljs-keyword">return</span> occ;
+}
+</code></pre>
+<p>Tips:</p>
+<ul>
+<li>Tip1: Faster and simpler than KMP in practice for many competitive programmers.</li>
+<li>Tip2: Use Z-array for period detection: if z[i] &gt;= n-i, position i starts a period.</li>
+<li>Tip3: Works well with hashing and rolling hash for approximate matching.</li>
 </ul>
 </div>
 <div class="section" id="topic_topic_bitset"><div class="topic-title"><strong>BITSET</strong></div><h1 id="stdbitset-and-bit-tricks"><code>std::bitset</code> and bit tricks</h1>
