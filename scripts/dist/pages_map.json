@@ -21,11 +21,11 @@
   },
   {
     "id": "topic_topic_Fenwick",
-    "page": 5
+    "page": 6
   },
   {
     "id": "topic_topic_KMP",
-    "page": 6
+    "page": 7
   },
   {
     "id": "topic_topic_Knapsack",
@@ -45,46 +45,58 @@
   },
   {
     "id": "topic_topic_UnionIntervals",
-    "page": 1
+    "page": 11
   },
   {
     "id": "topic_topic_bitset",
-    "page": 2
+    "page": 12
   },
   {
     "id": "topic_topic_erase_remove",
-    "page": 3
+    "page": 13
   },
   {
     "id": "topic_topic_hashing",
-    "page": 3
+    "page": 1
   },
   {
     "id": "topic_topic_mo",
-    "page": 4
+    "page": 2
+  },
+  {
+    "id": "topic_topic_persistent_segtree",
+    "page": 3
   },
   {
     "id": "topic_topic_radix",
-    "page": 5
+    "page": 4
   },
   {
     "id": "topic_topic_segment_tree_dynamic",
-    "page": 6
+    "page": 5
   },
   {
     "id": "topic_topic_segment_tree_static",
-    "page": 7
+    "page": 6
   },
   {
     "id": "topic_topic_sparse_table",
     "page": 8
   },
   {
+    "id": "topic_topic_suffix_array",
+    "page": 8
+  },
+  {
     "id": "topic_topic_suffix_automaton",
-    "page": 9
+    "page": 10
+  },
+  {
+    "id": "topic_topic_treap_rope",
+    "page": 11
   },
   {
     "id": "topic_topic_trie",
-    "page": 10
+    "page": 12
   }
 ]

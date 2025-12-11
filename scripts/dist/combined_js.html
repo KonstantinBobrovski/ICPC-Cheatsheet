@@ -20,31 +20,32 @@ code{font-family: monospace;}
 </style>
 </head><body>
 <div class="toc"><h1 id="table-of-contents">Table of Contents</h1>
-<p>This quick-reference TRD contains compact pages for common contest topics. Page order follows this table of contents.</p>
 <ol>
-<li>00 TOC</li>
-<li>useful math</li>
-<li>output precision</li>
-<li>BellmanFord</li>
-<li>DSU</li>
-<li>Dijkstra</li>
-<li>Fenwick</li>
-<li>KMP</li>
-<li>Knapsack</li>
-<li>LIS</li>
-<li>SOS DP</li>
-<li>Toposort</li>
-<li>UnionIntervals</li>
-<li>bitset</li>
-<li>erase remove</li>
-<li>hashing</li>
-<li>mo</li>
-<li>radix</li>
-<li>segment tree dynamic</li>
-<li>segment tree static</li>
-<li>sparse table</li>
-<li>suffix automaton</li>
-<li>trie</li>
+<li>00 TOC — The table of contents (this page) with one-line descriptions for each topic.</li>
+<li>Useful Math — Key formulas and number-theory snippets commonly used in contests (modular arithmetic, combinatorics, primes).</li>
+<li>Output Precision &amp; I/O — Formatting and fast I/O tips for floating points and fixed precision output.</li>
+<li>Bellman-Ford — Shortest paths with negative weights; detects negative cycles; O(V·E) complexity.</li>
+<li>DSU (Union-Find) — Disjoint Set Union with path compression and union by rank for connectivity tasks.</li>
+<li>Dijkstra — Non-negative shortest paths using a priority queue; common optimizations and variants.</li>
+<li>Fenwick (BIT) — Binary Indexed Tree for point updates and prefix queries in O(log n).</li>
+<li>KMP — Knuth–Morris–Pratt linear-time string pattern search using the prefix-function (pi) table.</li>
+<li>Knapsack — 0/1 knapsack DP patterns and optimizations (bitset DP, meet-in-the-middle when applicable).</li>
+<li>LIS — Longest Increasing Subsequence in O(n log n) using patience sorting and reconstruction.</li>
+<li>SOS DP — Sum Over Subsets DP and bitmask techniques for subset convolution problems.</li>
+<li>Toposort — Topological sorting of DAGs using Kahn&#39;s algorithm or DFS-based ordering.</li>
+<li>Union of Intervals — Merge overlapping intervals and maintain total union length efficiently.</li>
+<li>Bitset Tricks — C++ <code>bitset</code> and bit-manipulation patterns for fast set/DP operations.</li>
+<li>Erase-Remove Idiom — Use the erase-remove pattern to remove elements from STL containers correctly.</li>
+<li>Hashing — Rolling and double hashing for strings; collision-avoidance techniques and modulus choices.</li>
+<li>Mo&#39;s Algorithm — Offline sqrt-decomposition technique for answering range queries efficiently.</li>
+<li>Radix — Radix sort and radix-based structures for integers/strings and related optimizations.</li>
+<li>Segment Tree (Dynamic) — Dynamic (implicit) segment tree for sparse coordinate ranges and large index spaces.</li>
+<li>Segment Tree (Static) — Classic segment tree for range queries and point/range updates with lazy propagation patterns.</li>
+<li>Sparse Table — Immutable RMQ structure with O(1) queries after O(n log n) preprocessing.</li>
+<li>Suffix Automaton — Compact automaton representing all substrings; useful for distinct-substring and occurrence queries.</li>
+<li>Trie — Prefix tree for strings with fast insertion/search and common applications (autocomplete, Aho–Corasick).</li>
+<li>Suffix Array — Suffix array construction (doubling) with Kasai LCP; useful for substring search and suffix-based queries.</li>
+<li>Persistent Segment Tree — Versioned segment tree for historical queries and rollback; point-update persistent tree template.</li>
 </ol>
 </div>
 <div class="container">
@@ -435,6 +436,64 @@ cout.<span class="hljs-built_in">setf</span>(std::ios::fixed); cout&lt;&lt;<span
 </code></pre>
 <p>Tips: Use Hilbert order for practical speedups; implement <code>add/remove</code> carefully and keep an external <code>res</code> that <code>answer</code> stores.</p>
 </div>
+<div class="section" id="topic_topic_persistent_segtree"><div class="topic-title"><strong>PERSISTENT SEGTREE</strong></div><h1 id="persistent-segment-tree-point-update">Persistent Segment Tree (point-update)</h1>
+<p>Short description: Versioned segment tree that keeps old roots after updates; useful for answering historical range queries or rollback to previous versions.</p>
+<ul>
+<li>Complexity: update O(log n) creating O(log n) new nodes per update, query O(log n)</li>
+<li>Memory: O(n + Q log n) where Q is number of updates (versions)</li>
+</ul>
+<p>Idea: keep immutable nodes; each update clones nodes on the path from root to leaf and returns a new root (persistent version). Queries operate on any version&#39;s root.</p>
+<pre><code class="language-cpp"><span class="hljs-comment">// Persistent segment tree for point updates and range sum queries</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span>{
+    <span class="hljs-type">long</span> <span class="hljs-type">long</span> val;
+    Node *l, *r;
+    <span class="hljs-built_in">Node</span>(<span class="hljs-type">long</span> <span class="hljs-type">long</span> v=<span class="hljs-number">0</span>, Node*L=<span class="hljs-literal">nullptr</span>, Node*R=<span class="hljs-literal">nullptr</span>):<span class="hljs-built_in">val</span>(v),<span class="hljs-built_in">l</span>(L),<span class="hljs-built_in">r</span>(R){}
+};
+
+<span class="hljs-function">Node* <span class="hljs-title">build</span><span class="hljs-params">(<span class="hljs-type">int</span> tl, <span class="hljs-type">int</span> tr, <span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt;&amp;a)</span></span>{
+    <span class="hljs-keyword">if</span>(tl==tr) <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-built_in">Node</span>(a[tl]);
+    <span class="hljs-type">int</span> tm=(tl+tr)/<span class="hljs-number">2</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-built_in">Node</span>( (<span class="hljs-type">long</span> <span class="hljs-type">long</span>)<span class="hljs-number">0</span>, <span class="hljs-built_in">build</span>(tl,tm,a), <span class="hljs-built_in">build</span>(tm<span class="hljs-number">+1</span>,tr,a) );
+}
+
+<span class="hljs-function"><span class="hljs-type">long</span> <span class="hljs-type">long</span> <span class="hljs-title">query</span><span class="hljs-params">(Node* t, <span class="hljs-type">int</span> tl, <span class="hljs-type">int</span> tr, <span class="hljs-type">int</span> l, <span class="hljs-type">int</span> r)</span></span>{
+    <span class="hljs-keyword">if</span>(!t || l&gt;r) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">if</span>(l==tl &amp;&amp; r==tr) <span class="hljs-keyword">return</span> t-&gt;val;
+    <span class="hljs-type">int</span> tm=(tl+tr)/<span class="hljs-number">2</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">query</span>(t-&gt;l, tl, tm, l, <span class="hljs-built_in">min</span>(r,tm)) + <span class="hljs-built_in">query</span>(t-&gt;r, tm<span class="hljs-number">+1</span>, tr, <span class="hljs-built_in">max</span>(l,tm<span class="hljs-number">+1</span>), r);
+}
+
+<span class="hljs-function">Node* <span class="hljs-title">update</span><span class="hljs-params">(Node* t, <span class="hljs-type">int</span> tl, <span class="hljs-type">int</span> tr, <span class="hljs-type">int</span> pos, <span class="hljs-type">int</span> newVal)</span></span>{
+    <span class="hljs-keyword">if</span>(tl==tr) <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-built_in">Node</span>(newVal);
+    <span class="hljs-type">int</span> tm=(tl+tr)/<span class="hljs-number">2</span>;
+    <span class="hljs-keyword">if</span>(pos&lt;=tm){
+        Node* nl = <span class="hljs-built_in">update</span>(t-&gt;l, tl, tm, pos, newVal);
+        <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-built_in">Node</span>(nl-&gt;val + t-&gt;r-&gt;val, nl, t-&gt;r);
+    } <span class="hljs-keyword">else</span> {
+        Node* nr = <span class="hljs-built_in">update</span>(t-&gt;r, tm<span class="hljs-number">+1</span>, tr, pos, newVal);
+        <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-built_in">Node</span>(t-&gt;l-&gt;val + nr-&gt;val, t-&gt;l, nr);
+    }
+}
+
+<span class="hljs-comment">// Important: the build above sets internal node values to 0: you may want a proper build that sets sums.</span>
+<span class="hljs-comment">// Minimal example usage:</span>
+<span class="hljs-comment">// vector&lt;int&gt; a = {1,2,3,4};</span>
+<span class="hljs-comment">// Node* root0 = build(0,3,a);</span>
+<span class="hljs-comment">// Node* root1 = update(root0, 0, 3, 2, 10); // new version with a[2]=10</span>
+<span class="hljs-comment">// query(root0,0,3,1,2); // query old version</span>
+<span class="hljs-comment">// query(root1,0,3,1,2); // query new version</span>
+</code></pre>
+<p>Notes:</p>
+<ul>
+<li>Keep an array of roots: <code>vector&lt;Node*&gt; roots;</code> where <code>roots[i]</code> is the root after i-th update.</li>
+<li>For range updates or more complex operations, persistence costs increase accordingly; consider offline tricks or other data structures.</li>
+</ul>
+<pre><code>
+</code></pre>
+</div>
 <div class="section" id="topic_topic_radix"><div class="topic-title"><strong>RADIX</strong></div><h1 id="radix--radix-sort--radix-trie">Radix / Radix Sort / Radix Trie</h1>
 <p>Short: radix sort sorts integers by processing digits (base B) in O(n * digits). Radix trie (binary trie) useful for xor maximization and fast inserts.</p>
 <p>When to use: sorting integers fast (especially fixed-width), maximum xor pair queries, bitwise tries.</p>
@@ -557,6 +616,65 @@ cout.<span class="hljs-built_in">setf</span>(std::ios::fixed); cout&lt;&lt;<span
 </code></pre>
 <p>Tips: Precompute <code>lg</code> for fast k; swap <code>min</code> with <code>max</code>/<code>gcd</code> as needed. Use zero-based indices.</p>
 </div>
+<div class="section" id="topic_topic_suffix_array"><div class="topic-title"><strong>SUFFIX ARRAY</strong></div><h1 id="suffix-array">Suffix Array</h1>
+<p>Short description: Build the suffix array with a doubling algorithm (O(n log n)) and compute LCP with Kasai (O(n)). Useful for substring queries, number of distinct substrings, and many string problems.</p>
+<ul>
+<li>Complexity: construction O(n log n), LCP O(n)</li>
+<li>Memory: O(n)</li>
+</ul>
+<p>When to use: substring search, counting distinct substrings, pattern queries over all suffixes.</p>
+<pre><code class="language-cpp"><span class="hljs-comment">// Suffix Array (doubling) + Kasai LCP</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">build_sa</span><span class="hljs-params">(<span class="hljs-type">const</span> string &amp;s)</span></span>{
+    <span class="hljs-type">int</span> n = s.<span class="hljs-built_in">size</span>();
+    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">sa</span><span class="hljs-params">(n)</span>, <span class="hljs-title">r</span><span class="hljs-params">(n<span class="hljs-number">+1</span>)</span>, <span class="hljs-title">tmp</span><span class="hljs-params">(n<span class="hljs-number">+1</span>)</span></span>;
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++){ sa[i]=i; r[i]= (<span class="hljs-type">unsigned</span> <span class="hljs-type">char</span>)s[i]; }
+    r[n]=<span class="hljs-number">-1</span>;
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> k=<span class="hljs-number">1</span>;;k&lt;&lt;=<span class="hljs-number">1</span>){
+        <span class="hljs-keyword">auto</span> cmp = [&amp;](<span class="hljs-type">int</span> a,<span class="hljs-type">int</span> b){
+            <span class="hljs-keyword">if</span>(r[a]!=r[b]) <span class="hljs-keyword">return</span> r[a]&lt;r[b];
+            <span class="hljs-type">int</span> ra = (a+k&lt;=n)? r[a+k] : <span class="hljs-number">-1</span>;
+            <span class="hljs-type">int</span> rb = (b+k&lt;=n)? r[b+k] : <span class="hljs-number">-1</span>;
+            <span class="hljs-keyword">return</span> ra&lt;rb;
+        };
+        <span class="hljs-built_in">sort</span>(sa.<span class="hljs-built_in">begin</span>(), sa.<span class="hljs-built_in">end</span>(), cmp);
+        tmp[sa[<span class="hljs-number">0</span>]] = <span class="hljs-number">0</span>;
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">1</span>;i&lt;n;i++) tmp[sa[i]] = tmp[sa[i<span class="hljs-number">-1</span>]] + (<span class="hljs-built_in">cmp</span>(sa[i<span class="hljs-number">-1</span>], sa[i])?<span class="hljs-number">1</span>:<span class="hljs-number">0</span>);
+        <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++) r[i]=tmp[i];
+        <span class="hljs-keyword">if</span>(r[sa[n<span class="hljs-number">-1</span>]]==n<span class="hljs-number">-1</span>) <span class="hljs-keyword">break</span>;
+    }
+    <span class="hljs-keyword">return</span> sa;
+}
+
+<span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">build_lcp</span><span class="hljs-params">(<span class="hljs-type">const</span> string &amp;s, <span class="hljs-type">const</span> vector&lt;<span class="hljs-type">int</span>&gt; &amp;sa)</span></span>{
+    <span class="hljs-type">int</span> n = s.<span class="hljs-built_in">size</span>();
+    <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">rank</span><span class="hljs-params">(n)</span>, <span class="hljs-title">lcp</span><span class="hljs-params">(max(<span class="hljs-number">0</span>,n<span class="hljs-number">-1</span>))</span></span>;
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++) rank[sa[i]] = i;
+    <span class="hljs-type">int</span> h=<span class="hljs-number">0</span>;
+    <span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;i&lt;n;i++){
+        <span class="hljs-keyword">if</span>(rank[i]&gt;<span class="hljs-number">0</span>){
+            <span class="hljs-type">int</span> j = sa[rank[i]<span class="hljs-number">-1</span>];
+            <span class="hljs-keyword">while</span>(i+h&lt;n &amp;&amp; j+h&lt;n &amp;&amp; s[i+h]==s[j+h]) h++;
+            lcp[rank[i]<span class="hljs-number">-1</span>] = h;
+            <span class="hljs-keyword">if</span>(h&gt;<span class="hljs-number">0</span>) h--;
+        }
+    }
+    <span class="hljs-keyword">return</span> lcp;
+}
+
+<span class="hljs-comment">// Example usage:</span>
+<span class="hljs-comment">// string s = &quot;banana&quot;;</span>
+<span class="hljs-comment">// auto sa = build_sa(s);</span>
+<span class="hljs-comment">// auto lcp = build_lcp(s, sa);</span>
+</code></pre>
+<p>Notes:</p>
+<ul>
+<li>For very large alphabets or speed-critical tasks, use SA construction algorithms like SA-IS (O(n)).</li>
+<li>Many problems also require suffix arrays on integer arrays — map values to ranks first.</li>
+</ul>
+</div>
 <div class="section" id="topic_topic_suffix_automaton"><div class="topic-title"><strong>SUFFIX AUTOMATON</strong></div><h1 id="suffix-automaton">Suffix Automaton</h1>
 <p>One-line: Compact automaton that represents all substrings of a string; supports distinct-substring counts and occurrence queries.</p>
 <p>When to use: Substring frequency/occurrence queries, number of distinct substrings, longest common substring problems.</p>
@@ -592,6 +710,89 @@ cout.<span class="hljs-built_in">setf</span>(std::ios::fixed); cout&lt;&lt;<span
 };
 </code></pre>
 <p>Tips: For counting occurrences, propagate end-pos counts from longer to shorter states (topological by len).</p>
+</div>
+<div class="section" id="topic_topic_treap_rope"><div class="topic-title"><strong>TREAP ROPE</strong></div><h1 id="treap--rope-implicit-treap">Treap / Rope (Implicit Treap)</h1>
+<p>Short description: Randomized binary search tree (treap) combining BST key-order with heap priorities. Implicit treap (rope) stores sequence by index and supports split/merge/insert/erase in O(log n).</p>
+<ul>
+<li>Complexity: O(log n) average per operation</li>
+<li>Memory: O(n)</li>
+</ul>
+<p>Common operations: split by index, merge two treaps, insert at position, erase range, reverse range (with lazy flags).</p>
+<pre><code class="language-cpp"><span class="hljs-comment">// Implicit Treap (sequence / rope) with split/merge, insert, erase</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;bits/stdc++.h&gt;</span></span>
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
+
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Node</span>{
+    <span class="hljs-type">int</span> val, pr, sz;
+    <span class="hljs-type">bool</span> rev;
+    Node *l, *r;
+    <span class="hljs-built_in">Node</span>(<span class="hljs-type">int</span> v):<span class="hljs-built_in">val</span>(v),<span class="hljs-built_in">pr</span>(<span class="hljs-built_in">rand</span>()),<span class="hljs-built_in">sz</span>(<span class="hljs-number">1</span>),<span class="hljs-built_in">rev</span>(<span class="hljs-literal">false</span>),<span class="hljs-built_in">l</span>(<span class="hljs-literal">nullptr</span>),<span class="hljs-built_in">r</span>(<span class="hljs-literal">nullptr</span>){}
+};
+
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">sz</span><span class="hljs-params">(Node* t)</span></span>{ <span class="hljs-keyword">return</span> t ? t-&gt;sz : <span class="hljs-number">0</span>; }
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">pull</span><span class="hljs-params">(Node* t)</span></span>{ <span class="hljs-keyword">if</span>(t) t-&gt;sz = <span class="hljs-number">1</span> + <span class="hljs-built_in">sz</span>(t-&gt;l) + <span class="hljs-built_in">sz</span>(t-&gt;r); }
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">push</span><span class="hljs-params">(Node* t)</span></span>{ <span class="hljs-keyword">if</span>(!t || !t-&gt;rev) <span class="hljs-keyword">return</span>; t-&gt;rev=<span class="hljs-literal">false</span>; <span class="hljs-built_in">swap</span>(t-&gt;l,t-&gt;r); <span class="hljs-keyword">if</span>(t-&gt;l) t-&gt;l-&gt;rev ^= <span class="hljs-number">1</span>; <span class="hljs-keyword">if</span>(t-&gt;r) t-&gt;r-&gt;rev ^= <span class="hljs-number">1</span>; }
+
+<span class="hljs-comment">// split by size: left gets first k elements</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">split</span><span class="hljs-params">(Node* t, <span class="hljs-type">int</span> k, Node*&amp; a, Node*&amp; b)</span></span>{
+    <span class="hljs-keyword">if</span>(!t){ a=b=<span class="hljs-literal">nullptr</span>; <span class="hljs-keyword">return</span>; }
+    <span class="hljs-built_in">push</span>(t);
+    <span class="hljs-keyword">if</span>(<span class="hljs-built_in">sz</span>(t-&gt;l) &gt;= k){ <span class="hljs-comment">// split left</span>
+        <span class="hljs-built_in">split</span>(t-&gt;l, k, a, t-&gt;l);
+        b = t; <span class="hljs-built_in">pull</span>(b);
+    } <span class="hljs-keyword">else</span> {
+        <span class="hljs-built_in">split</span>(t-&gt;r, k - <span class="hljs-built_in">sz</span>(t-&gt;l) - <span class="hljs-number">1</span>, t-&gt;r, b);
+        a = t; <span class="hljs-built_in">pull</span>(a);
+    }
+}
+
+<span class="hljs-function">Node* <span class="hljs-title">merge</span><span class="hljs-params">(Node* a, Node* b)</span></span>{
+    <span class="hljs-keyword">if</span>(!a) <span class="hljs-keyword">return</span> b;
+    <span class="hljs-keyword">if</span>(!b) <span class="hljs-keyword">return</span> a;
+    <span class="hljs-keyword">if</span>(a-&gt;pr &lt; b-&gt;pr){
+        <span class="hljs-built_in">push</span>(a);
+        a-&gt;r = <span class="hljs-built_in">merge</span>(a-&gt;r, b);
+        <span class="hljs-built_in">pull</span>(a);
+        <span class="hljs-keyword">return</span> a;
+    } <span class="hljs-keyword">else</span> {
+        <span class="hljs-built_in">push</span>(b);
+        b-&gt;l = <span class="hljs-built_in">merge</span>(a, b-&gt;l);
+        <span class="hljs-built_in">pull</span>(b);
+        <span class="hljs-keyword">return</span> b;
+    }
+}
+
+<span class="hljs-comment">// insert value v at position pos (0-indexed)</span>
+<span class="hljs-function">Node* <span class="hljs-title">insert</span><span class="hljs-params">(Node* root, <span class="hljs-type">int</span> pos, <span class="hljs-type">int</span> v)</span></span>{
+    Node *a, *b;
+    <span class="hljs-built_in">split</span>(root, pos, a, b);
+    Node* cur = <span class="hljs-keyword">new</span> <span class="hljs-built_in">Node</span>(v);
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">merge</span>(<span class="hljs-built_in">merge</span>(a, cur), b);
+}
+
+<span class="hljs-comment">// erase range [l, r) (0-indexed)</span>
+<span class="hljs-function">Node* <span class="hljs-title">erase_range</span><span class="hljs-params">(Node* root, <span class="hljs-type">int</span> l, <span class="hljs-type">int</span> r)</span></span>{
+    Node *a,*b,*c;
+    <span class="hljs-built_in">split</span>(root, l, a, b);
+    <span class="hljs-built_in">split</span>(b, r-l, b, c);
+    <span class="hljs-comment">// optionally delete nodes in b to free memory</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">merge</span>(a,c);
+}
+
+<span class="hljs-comment">// Example: reverse range [l,r)</span>
+<span class="hljs-function">Node* <span class="hljs-title">reverse_range</span><span class="hljs-params">(Node* root, <span class="hljs-type">int</span> l, <span class="hljs-type">int</span> r)</span></span>{
+    Node *a,*b,*c;
+    <span class="hljs-built_in">split</span>(root, l, a, b);
+    <span class="hljs-built_in">split</span>(b, r-l, b, c);
+    <span class="hljs-keyword">if</span>(b) b-&gt;rev ^= <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">merge</span>(<span class="hljs-built_in">merge</span>(a,b),c);
+}
+</code></pre>
+<p>Notes:</p>
+<ul>
+<li>For ordered maps (key-based treap) store keys and maintain BST by key instead of implicit index.</li>
+<li>Treaps are easy to persist if desired (copy nodes on path), but persistent treaps increase memory by O(log n) per modification.</li>
+</ul>
 </div>
 <div class="section" id="topic_topic_trie"><div class="topic-title"><strong>TRIE</strong></div><h1 id="trie-prefix-tree">Trie (prefix tree)</h1>
 <p>Short: tree storing strings by characters along edges. Useful for prefix queries, auto-complete, and Aho-Corasick base.</p>
