@@ -1,11 +1,11 @@
-# Persistent Segment Tree (point-update)
+# Персистентно сегментно дърво (точкова актуализация)
 
-Short description: Versioned segment tree that keeps old roots after updates; useful for answering historical range queries or rollback to previous versions.
+Кратко описание: Версионирано сегментно дърво, което пази старите корени след актуализации; полезно за отговаряне на исторически заявки за диапазон или връщане към предишни версии.
 
-- Complexity: update O(log n) creating O(log n) new nodes per update, query O(log n)
-- Memory: O(n + Q log n) where Q is number of updates (versions)
+- Сложност: актуализация O(log n), създаваща O(log n) нови върха на актуализация, заявка O(log n)
+- Памет: O(n + Q log n), където Q е броят актуализации (версии)
 
-Idea: keep immutable nodes; each update clones nodes on the path from root to leaf and returns a new root (persistent version). Queries operate on any version's root.
+Идея: пазете неизменяеми върхове; всяка актуализация клонира върховете по пътя от корена до листа и връща нов корен (персистентна версия). Заявките работят с корена на всяка версия.
 
 ```cpp
 // Persistent segment tree for point updates and range sum queries
@@ -43,18 +43,18 @@ Node* update(Node* t, int tl, int tr, int pos, int newVal){
     }
 }
 
-// Important: the build above sets internal node values to 0: you may want a proper build that sets sums.
-// Minimal example usage:
+// Важно: build по-горе задава вътрешните стойности на върховете на 0: може да искате правилен build, който задава суми.
+// Минимален примерен код:
 // vector<int> a = {1,2,3,4};
 // Node* root0 = build(0,3,a);
-// Node* root1 = update(root0, 0, 3, 2, 10); // new version with a[2]=10
-// query(root0,0,3,1,2); // query old version
-// query(root1,0,3,1,2); // query new version
+// Node* root1 = update(root0, 0, 3, 2, 10); // нова версия с a[2]=10
+// query(root0,0,3,1,2); // заявка към стара версия
+// query(root1,0,3,1,2); // заявка към нова версия
 
 ```
 
-Notes:
-- Keep an array of roots: `vector<Node*> roots;` where `roots[i]` is the root after i-th update.
-- For range updates or more complex operations, persistence costs increase accordingly; consider offline tricks or other data structures.
+Бележки:
+- Пазете масив от корени: `vector<Node*> roots;`, където `roots[i]` е коренът след i-тата актуализация.
+- За диапазонни актуализации или по-сложни операции, цената на персистентност се увеличава съответно; разгледайте офлайн трикове или други структури от данни.
 
 ```

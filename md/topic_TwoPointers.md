@@ -1,17 +1,17 @@
-# Two Pointers / Sliding Window — linear traversal
+# Два указателя / Плъзгащ се прозорец — линейно обхождане
 
-Short: maintain two pointers or a window on an array/string; advance both in a coordinated manner to solve range/subarray problems in linear time.
+Кратко: поддържане на два указателя или прозорец върху масив/низ; придвижване на двата координирано за решаване на задачи за диапазон/подмасив в линейно време.
 
-When to use: subarray sum problems, substring matching, range queries on sorted data.
+Когато да се използва: задачи за сума на подмасив, съвпадение на подниз, заявки за диапазон върху сортирани данни.
 
-Complexity: O(n) single pass; O(n log n) if binary search involved per iteration.
+Сложност: O(n) едно преминаване; O(n log n) ако има двоично търсене на всяка итерация.
 
-Pitfalls:
-- Ensure pointers never cross unintentionally; check loop conditions carefully.
-- For unsorted data, two pointers may not work directly; preprocess if necessary.
-- Distinct from binary search: two pointers are typically for finding ranges, not individual elements.
+Капани:
+- Уверете се, че указателите никога не се кръстосват неумишлено; проверете условията на цикъла внимателно.
+- За несортирани данни, два указателя може да не работят директно; предобработете ако е нужно.
+- Различно от двоично търсене: два указателя са обикновено за намиране на диапазони, не отделни елементи.
 
-Compact C++ template:
+Компактен C++ шаблон:
 
 ```cpp
 // Longest subarray with sum <= target
@@ -37,7 +37,7 @@ int countPairs(vector<int>& arr, int target) {
 }
 ```
 
-Tips:
-- Tip1: Use sliding window for contiguous subarrays; use two-pointer scan for 2-sum variants on sorted input.
-- Tip2: Maintain invariants (e.g., sum <= target) as pointers move; update aggregate values incrementally.
-- Tip3: Combine with hash map for substring problems (e.g., longest substring with k distinct characters).
+Съвети:
+- Съвет1: Използвайте плъзгащ се прозорец за непрекъснати подмасиви; използвайте сканиране с два указателя за 2-sum варианти на сортиран вход.
+- Съвет2: Поддържайте инварианти (напр. сума <= target) като указателите се движат; актуализирайте агрегираните стойности инкрементално.
+- Съвет3: Комбинирайте с hash map за задачи с поднизове (напр. най-дълъг подниз с k различни символа).

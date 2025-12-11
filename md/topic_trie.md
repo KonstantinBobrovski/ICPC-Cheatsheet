@@ -1,15 +1,15 @@
-# Trie (prefix tree)
+# Trie (префиксно дърво)
 
-Short: tree storing strings by characters along edges. Useful for prefix queries, auto-complete, and Aho-Corasick base.
+Кратко: дърво, съхраняващо низове по символи по ребрата. Полезно за префиксни заявки, auto-complete и база за Aho-Corasick.
 
-When to use: many strings with common prefixes, dictionary lookups, multi-pattern search base.
+Когато да се използва: много низове с общи префикси, срещания в речник, база за мулти-шаблонно търсене.
 
-Complexity: insert/search O(length) per string.
+Сложност: insert/search O(дължина) на низ.
 
-Pitfalls:
-- Memory heavy for large alphabets; compress with maps or vectors with alphabet mapping.
+Капани:
+- Тежко за памет за големи азбуки; компресирайте с maps или вектори с преобразуване на азбуката.
 
-Compact C++ template (lowercase a-z):
+Компактен C++ шаблон (малки букви a-z):
 
 ```cpp
 struct Node{ int next[26]; bool leaf=false; Node(){ fill(next,next+26,-1); } };
@@ -18,6 +18,6 @@ void insert(const string& s){ int v=0; for(char ch: s){ int c=ch-'a'; if(trie[v]
 bool find_str(const string& s){ int v=0; for(char ch:s){ int c=ch-'a'; if(trie[v].next[c]==-1) return false; v=trie[v].next[c]; } return trie[v].leaf; }
 ```
 
-Tips:
-- Tip1: For large alphabets use `unordered_map<char,int>` per node or compress alphabet.
-- Tip2: Aho-Corasick builds failure links on trie for multi-pattern matching.
+Съвети:
+- Съвет1: За големи азбуки използвайте `unordered_map<char,int>` на върхове или компресирайте азбуката.
+- Съвет2: Aho-Corasick изгражда failure връзки върху trie за мулти-шаблонно съвпадение.

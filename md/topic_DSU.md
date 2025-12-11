@@ -1,16 +1,16 @@
 # Disjoint Set Union (DSU / Union-Find)
 
-Short: maintain disjoint sets with union and find operations. Use union by size/rank + path compression for near-constant amortized time.
+Кратко: поддържане на непресичащи се множества с операции union и find. Използвайте union by size/rank + компресия на пътя за почти константно амортизирано време.
 
-When to use: Kruskal MST, connected components, offline connectivity, DSU on tree, rollback-DSU for divide-and-conquer.
+Когато да се използва: Kruskal MST, свързани компоненти, офлайн свързаност, DSU на дърво, rollback-DSU за divide-and-conquer.
 
-Complexity: amortized ~O(α(n)) per operation.
+Сложност: амортизирано ~O(α(n)) на операция.
 
-Pitfalls:
-- Remember to return representative from find. Avoid recursive find in deep calls unless tail recursion is guaranteed.
-- For rollback DSU, avoid path compression; maintain stack of changes.
+Капани:
+- Не забравяйте да връщате представителя от find. Избягвайте рекурсивен find при дълбоки извиквания, освен ако е гарантирана tail recursion.
+- За rollback DSU, избягвайте компресия на пътя; поддържайте стек от промени.
 
-Compact C++ template:
+Компактен C++ шаблон:
 
 ```cpp
 struct DSU{
@@ -21,10 +21,10 @@ struct DSU{
 };
 ```
 
-Rollback hint:
-- Save changes to `p` and `sz` on a stack and undo in reverse when reverting updates.
+Съвет за rollback:
+- Запазвайте промените в `p` и `sz` в стек и ги отменяйте в обратен ред при връщане на актуализации.
 
-Tips:
-- Tip1: Use 1-based nodes if input follows it.
-- Tip2: Store extra data (component size, sum) at root and update on union.
-- Tip3: For offline queries, add unions in time and answer with divide-and-conquer + rollback.
+Съвети:
+- Съвет1: Използвайте 1-базирани върхове ако входът е такъв.
+- Съвет2: Съхранявайте допълнителни данни (размер на компонент, сума) в корена и актуализирайте при обединение.
+- Съвет3: За офлайн заявки, добавяйте обединения във времето и отговаряйте с divide-and-conquer + rollback.

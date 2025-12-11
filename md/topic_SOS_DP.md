@@ -1,16 +1,16 @@
-# SOS / DP over Subsets (bitmask DP)
+# SOS / DP по подмножества (битмаск DP)
 
-Short: compute values over all subsets efficiently using subset-convolution-like transforms (SOS) in O(n * 2^n).
+Кратко: изчисляване на стойности над всички подмножества ефективно чрез трансформации подобни на subset-convolution (SOS) в O(n * 2^n).
 
-When to use: problems requiring DP across subsets, fast zeta/moebius transforms on hypercube, counting functions on subsets.
+Когато да се използва: задачи изискващи DP по подмножества, бързи zeta/moebius трансформации на хиперкуб, броячи функции върху подмножества.
 
-Complexity: O(n * 2^n) typically.
+Сложност: O(n * 2^n) типично.
 
-Pitfalls:
-- n ≤ 20 typically. Watch memory 2^n sizes.
-- Understand whether you need superset or subset transform (direction matters).
+Капани:
+- n ≤ 20 типично. Внимавайте за памет с размери 2^n.
+- Разберете дали ви трябва трансформация за надмножества или подмножества (посоката има значение).
 
-Compact C++ template (subset zeta transform):
+Компактен C++ шаблон (subset zeta трансформация):
 
 ```cpp
 // f[mask] -> sum over submasks g[mask]
@@ -23,6 +23,6 @@ void sos_moebius(vector<long long>& f,int n){
 }
 ```
 
-Tips:
-- Tip1: Use bit tricks to iterate submasks: for(int s=mask; s; s=(s-1)&mask) { ... } and include s=0 if needed.
-- Tip2: For convolution on subsets consider FWHT (subset convolution is heavier).
+Съвети:
+- Съвет1: Използвайте битови трикове за итериране на подмаски: for(int s=mask; s; s=(s-1)&mask) { ... } и включете s=0 ако е нужно.
+- Съвет2: За свиване на подмножества разгледайте FWHT (свиването на подмножества е по-тежко).

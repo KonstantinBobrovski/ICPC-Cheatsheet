@@ -1,17 +1,17 @@
-# Manacher's Algorithm — finding all palindromes
+# Алгоритъм на Манахер — намиране на всички палиндроми
 
-Short: find all palindromic substrings in O(n) using center expansion with memoization.
+Кратко: намиране на всички палиндромни поднизове в O(n) чрез разширяване от центъра с мемоизация.
 
-When to use: longest palindromic substring, palindrome counting, palindrome-based problems.
+Когато да се използва: най-дълъг палиндромен подниз, броене на палиндроми, задачи базирани на палиндроми.
 
-Complexity: O(n) time, O(n) space.
+Сложност: O(n) време, O(n) памет.
 
-Pitfalls:
-- Inserting '#' between characters handles both odd/even-length palindromes uniformly.
-- Index mapping: palindrome at position i in expanded string corresponds to length 2*len[i]-1 in original.
-- Ensure boundary checks when expanding; avoid out-of-bounds access.
+Капани:
+- Вмъкването на '#' между символите обработва еднакво палиндромите с нечетна/четна дължина.
+- Преобразуване на индекси: палиндром на позиция i в разширения низ съответства на дължина 2*len[i]-1 в оригинала.
+- Осигурете проверки за граници при разширяване; избягвайте достъп извън границите.
 
-Compact C++ template:
+Компактен C++ шаблон:
 
 ```cpp
 vector<int> manacher(const string& s) {
@@ -31,7 +31,7 @@ vector<int> manacher(const string& s) {
 // Palindrome spans [i-p[i], i+p[i]] in expanded string
 ```
 
-Tips:
-- Tip1: In original string, odd-length palindrome at position i (expanded) has length p[2*i+1].
-- Tip2: Store p values and later query longest by max(p[i]).
-- Tip3: Combine with hashing for substring-based palindrome problems.
+Съвети:
+- Съвет1: В оригиналния низ, палиндром с нечетна дължина на позиция i (разширен) има дължина p[2*i+1].
+- Съвет2: Съхранявайте p стойностите и по-късно заявявайте най-дългия чрез max(p[i]).
+- Съвет3: Комбинирайте с хеширане за задачи с подниз-базирани палиндроми.

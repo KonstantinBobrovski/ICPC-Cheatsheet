@@ -1,14 +1,14 @@
 # Sparse Table
 
-One-line: Immutable-range RMQ structure that answers idempotent queries (min/max/gcd) in O(1) after O(n log n) build.
+Накратко: Неизменяема RMQ структура, която отговаря на идемпотентни заявки (min/max/gcd) в O(1) след O(n log n) изграждане.
 
-When to use: Static arrays with many range-min/max/gcd queries and no updates.
+Когато да се използва: Статични масиви с много заявки за мин/макс/gcd на диапазон и без актуализации.
 
-Complexity: Build O(n log n), query O(1).
+Сложност: Изграждане O(n log n), заявка O(1).
 
-Pitfalls: Only works for idempotent operations (min/max/gcd); not suitable for sum unless using idempotent transform.
+Капани: Работи само за идемпотентни операции (min/max/gcd); не е подходяща за сума, освен ако се използва идемпотентна трансформация.
 
-Template (C++):
+Шаблон (C++):
 ```cpp
 struct SparseTable {
   vector<vector<int>> st; vector<int> lg;
@@ -24,4 +24,4 @@ struct SparseTable {
 };
 ```
 
-Tips: Precompute `lg` for fast k; swap `min` with `max`/`gcd` as needed. Use zero-based indices.
+Съвети: Предизчислете `lg` за бързо k; заменете `min` с `max`/`gcd` при нужда. Използвайте 0-базирани индекси.

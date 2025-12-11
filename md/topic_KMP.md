@@ -1,16 +1,16 @@
-# Knuth–Morris–Pratt (KMP) — string searching
+# Knuth–Morris–Pratt (KMP) — търсене в низ
 
-Short: find occurrences of a pattern in text in O(n+m) by precomputing the prefix-function (pi).
+Кратко: намиране на срещания на шаблон в текст в O(n+m) чрез предизчисляване на префикс-функцията (pi).
 
-When to use: exact substring search, border computations, string automata.
+Когато да се използва: точно търсене на подниз, изчисления на граници, низови автомати.
 
-Complexity: O(n+m).
+Сложност: O(n+m).
 
-Pitfalls:
-- Off-by-one in prefix function indexing; be consistent (0-based or 1-based).
-- Large alphabets don't affect complexity but may affect implementation choices.
+Капани:
+- Грешка с единица в индексирането на префикс-функцията; бъдете последователни (0-базирано или 1-базирано).
+- Големите азбуки не влияят на сложността, но могат да повлияят на избора на имплементация.
 
-Compact C++ template:
+Компактен C++ шаблон:
 
 ```cpp
 vector<int> prefix_function(const string& s){
@@ -24,6 +24,6 @@ vector<int> kmp_search(const string& t,const string& p){
 }
 ```
 
-Tips:
-- Tip1: Use pi for minimal cyclic rotations and periodicity checks.
-- Tip2: For multiple patterns, consider Aho-Corasick.
+Съвети:
+- Съвет1: Използвайте pi за минимални циклични ротации и проверки за периодичност.
+- Съвет2: За множество шаблони, разгледайте Aho-Corasick.

@@ -1,17 +1,17 @@
-# Convex Hull — Graham scan / Monotone chain
+# Изпъкнала обвивка — Graham scan / Монотонна верига
 
-Short: compute the convex hull of a point set in O(n log n) using sorted points and angle sweep.
+Кратко: изчисляване на изпъкналата обвивка на множество точки в O(n log n) чрез сортирани точки и ъглово обхождане.
 
-When to use: computational geometry, polygon containment, extremal point queries.
+Когато да се използва: изчислителна геометрия, съдържане в многоъгълник, заявки за екстремални точки.
 
-Complexity: O(n log n) for sorting, O(n) for hull construction.
+Сложност: O(n log n) за сортиране, O(n) за построяване на обвивката.
 
-Pitfalls:
-- Collinear points handling: decide whether to include them (affects output size).
-- Ensure consistent orientation (clockwise or counter-clockwise); cross product sign determines turn direction.
-- 2D cross product: (p2-p1) × (p3-p1) = (p2.x-p1.x)*(p3.y-p1.y) - (p2.y-p1.y)*(p3.x-p1.x).
+Капани:
+- Обработка на колинеарни точки: решете дали да ги включите (влияе върху размера на изхода).
+- Осигурете последователна ориентация (по часовниковата стрелка или обратно); знакът на векторното произведение определя посоката на завой.
+- 2D векторно произведение: (p2-p1) × (p3-p1) = (p2.x-p1.x)*(p3.y-p1.y) - (p2.y-p1.y)*(p3.x-p1.x).
 
-Compact C++ template:
+Компактен C++ шаблон:
 
 ```cpp
 struct Point { long long x, y; };
@@ -37,7 +37,7 @@ vector<Point> convexHull(vector<Point> p) {
 }
 ```
 
-Tips:
-- Tip1: Use `<=` in cross product check to exclude collinear points; use `<` to include them.
-- Tip2: Resulting hull is counter-clockwise; reverse if clockwise needed.
-- Tip3: For monotone chain variant, build lower hull then upper hull separately.
+Съвети:
+- Съвет1: Използвайте `<=` при проверката на векторното произведение за изключване на колинеарни точки; използвайте `<` за включването им.
+- Съвет2: Резултатната обвивка е обратно на часовниковата стрелка; обърнете ако е нужна по часовниковата.
+- Съвет3: За вариант с монотонна верига, построявайте долна обвивка, после горна обвивка отделно.

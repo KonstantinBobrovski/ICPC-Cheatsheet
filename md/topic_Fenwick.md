@@ -1,17 +1,17 @@
-# Fenwick Tree / Binary Indexed Tree (BIT)
+# Дърво на Фенуик / Binary Indexed Tree (BIT)
 
-Short: supports prefix-sum queries and point updates in O(log n). Variants: range-update/point-query, range-query/point-update, 2D BIT.
+Кратко: поддържа заявки за префиксна сума и точкови актуализации в O(log n). Варианти: range-update/point-query, range-query/point-update, 2D BIT.
 
-When to use: prefix sums, inversion counting, frequency arrays, coordinate-compressed index queries.
+Когато да се използва: префиксни суми, броене на инверсии, честотни масиви, заявки с компресирани координати.
 
-Complexity: O(log n) update/query, O(n log n) construction (or O(n) via building from array with adds).
+Сложност: O(log n) актуализация/заявка, O(n log n) конструиране (или O(n) чрез изграждане от масив с добавяния).
 
-Pitfalls:
-- 1-based indexing simplifies implementation.
-- Beware of index overflow when using `i += i & -i` on size types.
-- Use long long for sums when values large.
+Капани:
+- 1-базирано индексиране опростява имплементацията.
+- Внимавайте за препълване на индекс при използване на `i += i & -i` за size типове.
+- Използвайте long long за суми, когато стойностите са големи.
 
-Compact C++ template:
+Компактен C++ шаблон:
 
 ```cpp
 struct Fenwick{
@@ -23,7 +23,7 @@ struct Fenwick{
 };
 ```
 
-Tips:
-- Tip1: For inversion count, iterate from right and query prefix counts.
-- Tip2: Use coordinate compression when elements aren't small indices.
-- Tip3: Implement range-add/point-get with two BITs when needed.
+Съвети:
+- Съвет1: За броене на инверсии, итерирайте отдясно и заявявайте префиксни броячи.
+- Съвет2: Използвайте компресия на координати, когато елементите не са малки индекси.
+- Съвет3: Имплементирайте range-add/point-get с две BIT-та при нужда.

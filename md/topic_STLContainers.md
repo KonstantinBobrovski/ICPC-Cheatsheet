@@ -1,17 +1,17 @@
-# STL Containers & Usage — choosing and using the right container
+# STL Контейнери и употреба — избор и използване на правилния контейнер
 
-Short: reference for vector, deque, set, map, unordered_map, priority_queue; operations, complexity, and common pitfalls.
+Кратко: справочник за vector, deque, set, map, unordered_map, priority_queue; операции, сложност и чести капани.
 
-When to use: every competitive programming problem; select container based on required operations.
+Когато да се използва: всяка задача за състезателно програмиране; избирайте контейнер според изискваните операции.
 
-Complexity: See operations below; hash-based containers average O(1), tree-based O(log n).
+Сложност: Вижте операциите по-долу; хеш-базирани контейнери средно O(1), дървовидни O(log n).
 
-Pitfalls:
-- Erasing from vector/deque invalidates iterators; use erase-remove idiom or iterate carefully.
-- unordered_map/set can have hash collisions causing O(n) worst-case; use map if worst-case matters.
-- priority_queue is max-heap by default; use `greater<int>()` for min-heap.
+Капани:
+- Изтриването от vector/deque инвалидира итераторите; използвайте erase-remove идиом или итерирайте внимателно.
+- unordered_map/set могат да имат хеш колизии, причиняващи O(n) най-лош случай; използвайте map ако най-лошият случай има значение.
+- priority_queue е max-heap по подразбиране; използвайте `greater<int>()` за min-heap.
 
-Compact C++ template:
+Компактен C++ шаблон:
 
 ```cpp
 // Vector: dynamic array, fast random access, slow erase middle
@@ -31,8 +31,8 @@ priority_queue<int, vector<int>, greater<int>> minpq; // min-heap
 multiset<int> ms; ms.insert(x); auto range = ms.equal_range(x); // [first, last) with key x
 ```
 
-Tips:
-- Tip1: Use vector for most cases; switch to set/map only if ordered access or O(log n) erase is needed.
-- Tip2: For frequency counting, use map<element, count> or unordered_map for faster average.
-- Tip3: When erasing from vector inside loop, use erase-remove idiom: `v.erase(remove_if(v.begin(), v.end(), pred), v.end())`.
+Съвети:
+- Съвет1: Използвайте vector за повечето случаи; преминете към set/map само ако е нужен подреден достъп или O(log n) изтриване.
+- Съвет2: За броене на честоти, използвайте map<element, count> или unordered_map за по-бързо средно.
+- Съвет3: При изтриване от vector във вътрешен цикъл, използвайте erase-remove идиом: `v.erase(remove_if(v.begin(), v.end(), pred), v.end())`.
 

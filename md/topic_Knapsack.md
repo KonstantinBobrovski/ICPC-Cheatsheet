@@ -1,18 +1,18 @@
-# Knapsack (0/1, unbounded)
+# Раница (0/1, неограничена)
 
-Short: classic DP family. 0/1 knapsack: choose items each at most once. Unbounded: items repeated unlimited times. Use bitset optimizations when weights small.
+Кратко: класическо DP семейство. 0/1 раница: избиране на предмети най-много по веднъж. Неограничена: предметите се повтарят неограничено. Използвайте bitset оптимизации, когато теглата са малки.
 
-When to use: bounded optimization under capacity constraints.
+Когато да се използва: ограничена оптимизация при ограничения за капацитет.
 
-Complexity: typical DP O(n*W) where W is capacity. Use meet-in-the-middle for n~40 and small weights.
+Сложност: типично DP O(n*W), където W е капацитет. Използвайте meet-in-the-middle за n~40 и малки тегла.
 
-Pitfalls:
-- Use reverse iteration for 0/1 knapsack (to avoid reuse in same iteration).
-- Watch memory for large W; use bitset or sparse DP where possible.
+Капани:
+- Използвайте обратна итерация за 0/1 раница (за да избегнете повторно използване в същата итерация).
+- Внимавайте за паметта при голям W; използвайте bitset или разредено DP където е възможно.
 
-Compact C++ templates:
+Компактни C++ шаблони:
 
-0/1 knapsack (values only):
+0/1 раница (само стойности):
 ```cpp
 vector<long long> knapsack01(int n,int W,const vector<int>& w,const vector<int>& val){
   vector<long long> dp(W+1,0);
@@ -21,11 +21,11 @@ vector<long long> knapsack01(int n,int W,const vector<int>& w,const vector<int>&
 }
 ```
 
-Unbounded knapsack:
+Неограничена раница:
 ```cpp
 for(int i=0;i<n;i++) for(int cap=w[i];cap<=W;cap++) dp[cap]=max(dp[cap], dp[cap-w[i]]+val[i]);
 ```
 
-Tips:
-- Tip1: For boolean reachable weights only, use `bitset` and shifts for very fast O(W/word) operations.
-- Tip2: For small n (≤40) use meet-in-the-middle to enumerate subsets.
+Съвети:
+- Съвет1: За булево достижими тегла, използвайте `bitset` и измествания за много бързи O(W/word) операции.
+- Съвет2: За малко n (≤40) използвайте meet-in-the-middle за изброяване на подмножества.

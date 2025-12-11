@@ -1,14 +1,14 @@
-# Rolling / String Hashing
+# Rolling / Хеширане на низове
 
-One-line: Fast probabilistic string comparison using polynomial rolling hashes; useful for equality and substring checks.
+Накратко: Бързо вероятностно сравнение на низове чрез полиномни rolling хешове; полезно за проверка на равенство и поднизове.
 
-When to use: Compare substrings in O(1) after O(n) preprocess, detect repeats, string deduplication, palindrome checks.
+Когато да се използва: Сравнение на поднизове в O(1) след O(n) предобработка, откриване на повторения, дедупликация на низове, проверка за палиндроми.
 
-Complexity: Precompute O(n), query O(1). Double hashing reduces collision probability.
+Сложност: Предизчисление O(n), заявка O(1). Двойното хеширане намалява вероятността за колизия.
 
-Pitfalls: Single-modulus can collide; use two moduli or 64-bit randomized base; be careful with overflow.
+Капани: Един модул може да доведе до колизии; използвайте два модула или 64-битова рандомизирана база; внимавайте за препълване.
 
-Template (C++):
+Шаблон (C++):
 ```cpp
 using ull = unsigned long long;
 struct RH {
@@ -23,4 +23,4 @@ struct RH {
 };
 ```
 
-Tips: For safety use two different bases/moduli or the 128-bit/64-bit trick (splitmix64 seed). Use `get(l,r)` for substring hash.
+Съвети: За безопасност използвайте две различни бази/модули или 128-битов/64-битов трик (splitmix64 seed). Използвайте `get(l,r)` за хеш на подниз.

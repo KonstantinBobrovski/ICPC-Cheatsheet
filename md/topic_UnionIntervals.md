@@ -1,16 +1,16 @@
-# Union of Intervals / Sweep Line
+# Обединение на интервали / Sweep Line
 
-Short: compute union length, count overlaps, or process interval events using sweep-line (sort endpoints and sweep with counters).
+Кратко: изчисляване на дължина на обединение, броене на припокривания или обработка на събития на интервали чрез sweep-line (сортиране на крайни точки и сканиране с броячи).
 
-When to use: interval coverage, active segments, scheduling conflicts, measure union length.
+Когато да се използва: покритие на интервали, активни сегменти, конфликти при планиране, измерване на дължина на обединение.
 
-Complexity: O(n log n) for sorting endpoints.
+Сложност: O(n log n) за сортиране на крайни точки.
 
-Pitfalls:
-- Handle inclusive/exclusive endpoints consistently.
-- For many queries dynamic structures (segment tree or ordered set) may be needed.
+Капани:
+- Обработвайте включителни/изключителни краища последователно.
+- За много заявки може да са нужни динамични структури (сегментно дърво или подредено множество).
 
-Compact C++ approach (union length):
+Компактен C++ подход (дължина на обединение):
 
 ```cpp
 long long union_length(vector<pair<long long,long long>>& segs){
@@ -20,6 +20,6 @@ long long union_length(vector<pair<long long,long long>>& segs){
 }
 ```
 
-Tips:
-- Tip1: Use coordinate compression + segment tree for dynamic interval union queries.
-- Tip2: Use event array of (x, type) where type=+1 for start, -1 for end to count overlaps.
+Съвети:
+- Съвет1: Използвайте компресия на координати + сегментно дърво за динамични заявки за обединение на интервали.
+- Съвет2: Използвайте масив от събития (x, type), където type=+1 за начало, -1 за край, за броене на припокривания.

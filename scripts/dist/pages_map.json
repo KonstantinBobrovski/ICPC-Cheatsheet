@@ -5,7 +5,7 @@
   },
   {
     "id": "topic_topic_output_precision",
-    "page": 2
+    "page": 3
   },
   {
     "id": "topic_topic_BellmanFord",
@@ -25,47 +25,47 @@
   },
   {
     "id": "topic_topic_Dijkstra",
-    "page": 6
-  },
-  {
-    "id": "topic_topic_Fenwick",
     "page": 7
   },
   {
-    "id": "topic_topic_GeometryBasics",
+    "id": "topic_topic_Fenwick",
     "page": 8
   },
   {
-    "id": "topic_topic_KMP",
+    "id": "topic_topic_GeometryBasics",
     "page": 9
   },
   {
+    "id": "topic_topic_KMP",
+    "page": 10
+  },
+  {
     "id": "topic_topic_Knapsack",
-    "page": 10
-  },
-  {
-    "id": "topic_topic_LCA",
-    "page": 10
-  },
-  {
-    "id": "topic_topic_LIS",
     "page": 11
   },
   {
-    "id": "topic_topic_Manacher",
+    "id": "topic_topic_LCA",
     "page": 12
   },
   {
-    "id": "topic_topic_SOS_DP",
+    "id": "topic_topic_LIS",
     "page": 13
+  },
+  {
+    "id": "topic_topic_Manacher",
+    "page": 14
+  },
+  {
+    "id": "topic_topic_SOS_DP",
+    "page": 15
   },
   {
     "id": "topic_topic_STLAlgorithms",
-    "page": 13
+    "page": 15
   },
   {
     "id": "topic_topic_STLContainers",
-    "page": 14
+    "page": 17
   },
   {
     "id": "topic_topic_Toposort",
@@ -73,19 +73,19 @@
   },
   {
     "id": "topic_topic_TwoPointers",
-    "page": 2
-  },
-  {
-    "id": "topic_topic_UnionIntervals",
     "page": 3
   },
   {
-    "id": "topic_topic_ZAlgorithm",
+    "id": "topic_topic_UnionIntervals",
     "page": 4
   },
   {
-    "id": "topic_topic_bitset",
+    "id": "topic_topic_ZAlgorithm",
     "page": 5
+  },
+  {
+    "id": "topic_topic_bitset",
+    "page": 6
   },
   {
     "id": "topic_topic_erase_remove",
@@ -93,46 +93,46 @@
   },
   {
     "id": "topic_topic_hashing",
-    "page": 6
+    "page": 7
   },
   {
     "id": "topic_topic_mo",
-    "page": 7
+    "page": 8
   },
   {
     "id": "topic_topic_persistent_segtree",
-    "page": 7
+    "page": 8
   },
   {
     "id": "topic_topic_radix",
-    "page": 9
+    "page": 10
   },
   {
     "id": "topic_topic_segment_tree_dynamic",
-    "page": 10
-  },
-  {
-    "id": "topic_topic_segment_tree_static",
-    "page": 10
-  },
-  {
-    "id": "topic_topic_sparse_table",
     "page": 11
   },
   {
-    "id": "topic_topic_suffix_array",
+    "id": "topic_topic_segment_tree_static",
     "page": 12
   },
   {
-    "id": "topic_topic_suffix_automaton",
+    "id": "topic_topic_sparse_table",
     "page": 13
   },
   {
-    "id": "topic_topic_treap_rope",
+    "id": "topic_topic_suffix_array",
     "page": 14
   },
   {
-    "id": "topic_topic_trie",
+    "id": "topic_topic_suffix_automaton",
+    "page": 15
+  },
+  {
+    "id": "topic_topic_treap_rope",
     "page": 16
+  },
+  {
+    "id": "topic_topic_trie",
+    "page": 17
   }
 ]

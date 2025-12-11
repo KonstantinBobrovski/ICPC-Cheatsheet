@@ -1,11 +1,11 @@
-# Suffix Array
+# Суфиксен масив
 
-Short description: Build the suffix array with a doubling algorithm (O(n log n)) and compute LCP with Kasai (O(n)). Useful for substring queries, number of distinct substrings, and many string problems.
+Кратко описание: Изграждане на суфиксен масив с алгоритъм на удвояване (O(n log n)) и изчисляване на LCP с Kasai (O(n)). Полезен за заявки за поднизове, брой различни поднизове и много низови задачи.
 
-- Complexity: construction O(n log n), LCP O(n)
-- Memory: O(n)
+- Сложност: конструиране O(n log n), LCP O(n)
+- Памет: O(n)
 
-When to use: substring search, counting distinct substrings, pattern queries over all suffixes.
+Когато да се използва: търсене на подниз, броене на различни поднизове, заявки за шаблони върху всички суфикси.
 
 ```cpp
 // Suffix Array (doubling) + Kasai LCP
@@ -56,7 +56,7 @@ vector<int> build_lcp(const string &s, const vector<int> &sa){
 
 ```
 
-Notes:
-- For very large alphabets or speed-critical tasks, use SA construction algorithms like SA-IS (O(n)).
-- Many problems also require suffix arrays on integer arrays — map values to ranks first.
+Бележки:
+- За много големи азбуки или критични към скорост задачи, използвайте алгоритми за изграждане на SA като SA-IS (O(n)).
+- Много задачи изискват и суфиксни масиви върху целочислени масиви — преобразувайте стойностите към рангове първо.
 

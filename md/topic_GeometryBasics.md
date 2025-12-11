@@ -1,17 +1,17 @@
-# Geometry Basics — point-in-polygon, line intersection
+# Основи на геометрията — точка в многоъгълник, пресичане на отсечки
 
-Short: fundamental geometric predicates: point in polygon (ray casting), line segment intersection, closest point on segment.
+Кратко: фундаментални геометрични предикати: точка в многоъгълник (ray casting), пресичане на отсечки, най-близка точка върху отсечка.
 
-When to use: polygon containment queries, segment intersection detection, geometry problem primitives.
+Когато да се използва: заявки за съдържане в многоъгълник, откриване на пресичане на отсечки, примитиви за геометрични задачи.
 
-Complexity: O(n) for point-in-polygon on n-vertex polygon; O(1) for segment intersection.
+Сложност: O(n) за точка в n-върхов многоъгълник; O(1) за пресичане на отсечки.
 
-Pitfalls:
-- Use long long or high precision for geometric calculations to avoid floating-point errors.
-- Ray casting must handle edge cases: point on boundary, ray parallel to edge.
-- Orientation test (cross product) determines left/right; use consistent signs.
+Капани:
+- Използвайте long long или висока точност за геометрични изчисления, за да избегнете грешки с плаваща запетая.
+- Ray casting трябва да обработва гранични случаи: точка на границата, лъч паралелен на ребро.
+- Тестът за ориентация (векторно произведение) определя ляво/дясно; използвайте последователни знаци.
 
-Compact C++ template:
+Компактен C++ шаблон:
 
 ```cpp
 struct Point { long long x, y; };
@@ -40,7 +40,7 @@ bool segmentIntersect(Point a, Point b, Point c, Point d) {
 }
 ```
 
-Tips:
-- Tip1: For point-in-polygon on non-convex polygons, use ray casting (horizontal ray from point, count boundary crossings).
-- Tip2: Avoid floating-point division when possible; use cross products and integer arithmetic.
-- Tip3: Combine segment intersection with binary search for closest intersection point.
+Съвети:
+- Съвет1: За точка в неизпъкнал многоъгълник, използвайте ray casting (хоризонтален лъч от точката, брояне на пресичанията с границата).
+- Съвет2: Избягвайте деление с плаваща запетая когато е възможно; използвайте векторни произведения и цялочислена аритметика.
+- Съвет3: Комбинирайте пресичане на отсечки с двоично търсене за най-близка точка на пресичане.

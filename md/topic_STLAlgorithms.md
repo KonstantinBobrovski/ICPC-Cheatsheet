@@ -1,17 +1,17 @@
-# STL Algorithms — sorting, searching, and transformations
+# STL Алгоритми — сортиране, търсене и трансформации
 
-Short: essential STL algorithms: sort, binary search (lower_bound/upper_bound), next_permutation, accumulate, transform, find_if, partition.
+Кратко: основни STL алгоритми: sort, двоично търсене (lower_bound/upper_bound), next_permutation, accumulate, transform, find_if, partition.
 
-When to use: sorting/searching tasks, generating permutations, filtering/transforming containers.
+Когато да се използва: задачи за сортиране/търсене, генериране на пермутации, филтриране/трансформиране на контейнери.
 
-Complexity: sort O(n log n), binary search O(log n), permutation O(n), transform O(n).
+Сложност: sort O(n log n), двоично търсене O(log n), пермутация O(n), transform O(n).
 
-Pitfalls:
-- Binary search requires sorted input; verify before calling lower_bound/upper_bound.
-- next_permutation modifies the container and returns false when reaching the last permutation.
-- Comparing custom objects with sort requires a comparator; default uses `<` operator.
+Капани:
+- Двоичното търсене изисква сортиран вход; проверете преди извикване на lower_bound/upper_bound.
+- next_permutation модифицира контейнера и връща false при достигане на последната пермутация.
+- Сравнението на потребителски обекти със sort изисква компаратор; по подразбиране се използва оператор `<`.
 
-Compact C++ template:
+Компактен C++ шаблон:
 
 ```cpp
 #include <algorithm>
@@ -33,8 +33,8 @@ do { /* process permutation */ } while (next_permutation(arr.begin(), arr.end())
 auto mid = partition(arr.begin(), arr.end(), [](int x) { return x > 5; });
 ```
 
-Tips:
-- Tip1: Use lower_bound + upper_bound to find range of equal elements; difference gives count.
-- Tip2: For custom comparators on pairs, sort by first then second: `[](pair<int,int> a, pair<int,int> b){ return a.first != b.first ? a.first < b.first : a.second < b.second; }`.
-- Tip3: stable_sort preserves relative order of equal elements; slightly slower than sort but useful when needed.
+Съвети:
+- Съвет1: Използвайте lower_bound + upper_bound за намиране на диапазон от равни елементи; разликата дава брой.
+- Съвет2: За потребителски компаратори на двойки, сортирайте по първи, после по втори: `[](pair<int,int> a, pair<int,int> b){ return a.first != b.first ? a.first < b.first : a.second < b.second; }`.
+- Съвет3: stable_sort запазва относителния ред на равните елементи; малко по-бавно от sort, но полезно когато е нужно.
 

@@ -1,14 +1,14 @@
-# Mo's Algorithm
+# Алгоритъм на Мо
 
-One-line: Offline sqrt-decomposition technique to answer many range queries with expensive add/remove operations.
+Накратко: Офлайн sqrt-декомпозиция за отговаряне на много заявки за диапазон с скъпи операции add/remove.
 
-When to use: Many static range queries (e.g., number of distinct elements, frequency-based answers) where updates are not required.
+Когато да се използва: Много статични заявки за диапазон (напр. брой различни елементи, отговори базирани на честоти), когато актуализации не са необходими.
 
-Complexity: O((N+Q) * sqrt(N)) typical, with per-add/remove cost depending on the problem.
+Сложност: O((N+Q) * sqrt(N)) типично, с цена на add/remove в зависимост от задачата.
 
-Pitfalls: Order queries by blocks and R; coordinate compression may be necessary; careful with 0-based vs 1-based indices.
+Капани: Подредете заявките по блокове и R; може да е нужна компресия на координати; внимавайте с 0-базирани срещу 1-базирани индекси.
 
-Template (C++):
+Шаблон (C++):
 ```cpp
 struct Query{int l,r,idx;};
 long long mo_solve(int n, vector<Query>& qs, auto add, auto remove, auto answer){
@@ -20,4 +20,4 @@ long long mo_solve(int n, vector<Query>& qs, auto add, auto remove, auto answer)
   return 0; }
 ```
 
-Tips: Use Hilbert order for practical speedups; implement `add/remove` carefully and keep an external `res` that `answer` stores.
+Съвети: Използвайте поредица на Hilbert за практически ускорения; имплементирайте `add/remove` внимателно и пазете външен `res`, който `answer` запазва.

@@ -1,17 +1,17 @@
-# Radix / Radix Sort / Radix Trie
+# Radix / Radix сортиране / Radix Trie
 
-Short: radix sort sorts integers by processing digits (base B) in O(n * digits). Radix trie (binary trie) useful for xor maximization and fast inserts.
+Кратко: radix сортиране сортира цели числа по цифри (база B) в O(n * цифри). Radix trie (двоичен trie) е полезен за максимизиране на xor и бързи вмъквания.
 
-When to use: sorting integers fast (especially fixed-width), maximum xor pair queries, bitwise tries.
+Когато да се използва: бързо сортиране на цели числа (особено с фиксирана дължина), заявки за максимален xor на двойка, битови tries.
 
-Complexity: O(n * w) where w is number of digits/bits (e.g., 32 or 64).
+Сложност: O(n * w), където w е броят цифри/битове (напр. 32 или 64).
 
-Pitfalls:
-- Not comparison-based; careful with signed numbers. Use stable counting sort per digit for LSD radix.
+Капани:
+- Не е сравнително базирано; внимавайте с числа със знак. Използвайте стабилно counting sort на цифра за LSD radix.
 
-Compact C++ templates:
+Компактни C++ шаблони:
 
-Radix sort (32-bit integers, base 2^16):
+Radix сортиране (32-битови цели числа, база 2^16):
 ```cpp
 void radix_sort(vector<uint32_t>& a){
   int n=a.size(); vector<uint32_t> b(n);
@@ -26,7 +26,7 @@ void radix_sort(vector<uint32_t>& a){
 }
 ```
 
-Binary trie (max xor):
+Двоичен trie (макс xor):
 ```cpp
 struct Node{ int ch[2]; Node(){ ch[0]=ch[1]=-1; } };
 vector<Node> trie(1);
@@ -34,6 +34,6 @@ void insert_xor(uint32_t x){ int v=0; for(int b=31;b>=0;b--){ int c=(x>>b)&1; if
 uint32_t max_xor(uint32_t x){ int v=0; uint32_t res=0; for(int b=31;b>=0;b--){ int want=1-((x>>b)&1); if(trie[v].ch[want]!=-1){ res |= (1u<<b); v=trie[v].ch[want]; } else v=trie[v].ch[1-want]; } return res; }
 ```
 
-Tips:
-- Tip1: For large N use 16-bit RADIX passes to balance memory and speed.
-- Tip2: For signed ints, flip sign bit before radix sort to sort correctly.
+Съвети:
+- Съвет1: За голямо N използвайте 16-битови RADIX преминавания за баланс на памет и скорост.
+- Съвет2: За цели числа със знак, обърнете знаковия бит преди radix сортиране за правилно сортиране.

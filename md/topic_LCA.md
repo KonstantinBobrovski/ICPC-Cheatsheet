@@ -1,17 +1,17 @@
-# Lowest Common Ancestor (LCA) — binary lifting
+# Най-нисък общ предшественик (LCA) — binary lifting
 
-Short: find the lowest common ancestor of two nodes in a tree using binary lifting; O(log n) per query after O(n log n) preprocessing.
+Кратко: намиране на най-ниския общ предшественик на два върха в дърво чрез binary lifting; O(log n) на заявка след O(n log n) предобработка.
 
-When to use: tree LCA queries, distance queries on trees, tree path problems.
+Когато да се използва: LCA заявки в дърво, заявки за разстояние в дърво, задачи с пътища в дърво.
 
-Complexity: O(n log n) preprocessing, O(log n) per query.
+Сложност: O(n log n) предобработка, O(log n) на заявка.
 
-Pitfalls:
-- Ensure depth is correctly computed during DFS.
-- Handle 1-based vs 0-based indexing consistently.
-- For multiple queries, binary lifting is faster than naive ancestor climbing.
+Капани:
+- Уверете се, че дълбочината е правилно изчислена по време на DFS.
+- Обработвайте 1-базирано срещу 0-базирано индексиране последователно.
+- За много заявки, binary lifting е по-бързо от наивно изкачване по предшественици.
 
-Compact C++ template:
+Компактен C++ шаблон:
 
 ```cpp
 const int LOGN = 20; vector<int> g[100005]; int up[100005][LOGN], depth[100005];
@@ -27,7 +27,7 @@ int lca(int u, int v){ if(depth[u] < depth[v]) swap(u, v);
 }
 ```
 
-Tips:
-- Tip1: Distance between u and v is depth[u] + depth[v] - 2*depth[lca(u,v)].
-- Tip2: Combine with other tree properties (subtree sums) using path decomposition.
-- Tip3: For large trees (n > 10^5), use 2^20 arrays; adjust LOGN as needed.
+Съвети:
+- Съвет1: Разстоянието между u и v е depth[u] + depth[v] - 2*depth[lca(u,v)].
+- Съвет2: Комбинирайте с други свойства на дървото (суми на поддървета) използвайки декомпозиция на пътя.
+- Съвет3: За големи дървета (n > 10^5), използвайте 2^20 масиви; коригирайте LOGN при нужда.

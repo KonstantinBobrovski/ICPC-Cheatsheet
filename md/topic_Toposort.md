@@ -1,18 +1,18 @@
-# Topological Sort
+# Топологично сортиране
 
-Short: linear ordering of vertices in a DAG. Use Kahn's algorithm (BFS) or DFS post-order.
+Кратко: линейно подреждане на върхове в DAG. Използвайте алгоритъм на Кан (BFS) или DFS post-order.
 
-When to use: dependency resolution, DAG DP, ordering constraints, scheduling.
+Когато да се използва: разрешаване на зависимости, DAG DP, ограничения за подредба, планиране.
 
-Complexity: O(n+m).
+Сложност: O(n+m).
 
-Pitfalls:
-- Graph must be acyclic. Detect cycles by checking processed nodes count.
-- Use queue for Kahn; recursion depth for DFS may be an issue on large graphs.
+Капани:
+- Графът трябва да е ацикличен. Откривайте цикли чрез проверка на броя обработени върхове.
+- Използвайте опашка за Кан; дълбочината на рекурсия за DFS може да е проблем при големи графи.
 
-Compact C++ templates:
+Компактни C++ шаблони:
 
-Kahn (BFS):
+Кан (BFS):
 ```cpp
 vector<int> kahn(int n,const vector<vector<int>>& g){
   vector<int> indeg(n+1,0), order; queue<int> q;
@@ -24,8 +24,8 @@ vector<int> kahn(int n,const vector<vector<int>>& g){
 }
 ```
 
-DFS variant: reverse post-order.
+DFS вариант: обратен post-order.
 
-Tips:
-- Tip1: For lexicographically smallest topo, use min-heap instead of queue.
-- Tip2: Use topo order to DP over DAG nodes.
+Съвети:
+- Съвет1: За лексикографски най-малко топо, използвайте min-heap вместо опашка.
+- Съвет2: Използвайте топо ред за DP по DAG върхове.

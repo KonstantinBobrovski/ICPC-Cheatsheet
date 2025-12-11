@@ -1,16 +1,16 @@
-# Output Precision / I/O formatting
+# Точност на извеждане / I/O форматиране
 
-Short: control floating output with `std::fixed`, `std::setprecision`, and fast I/O with `ios::sync_with_stdio(false)` and `cin.tie(nullptr)`.
+Кратко: контрол на извеждането на числа с плаваща запетая с `std::fixed`, `std::setprecision`, и бързо I/O с `ios::sync_with_stdio(false)` и `cin.tie(nullptr)`.
 
-When to use: problems requiring exact decimal formatting or very large input sizes.
+Когато да се използва: задачи изискващи точно десетично форматиране или много големи размери на входа.
 
-Complexity: formatting adds negligible time relative to algorithm runtime; prefer fast I/O for large data.
+Сложност: форматирането добавя незначително време спрямо времето на алгоритъма; предпочитайте бързо I/O за големи данни.
 
-Pitfalls:
-- `setprecision` affects number of digits after decimal when used with `fixed`.
-- Use `printf`/`scanf` when micro-optimization needed (but keep safety in mind).
+Капани:
+- `setprecision` влияе на броя цифри след десетичната запетая при използване с `fixed`.
+- Използвайте `printf`/`scanf` когато е нужна микро-оптимизация (но пазете безопасността).
 
-Common snippet:
+Чест фрагмент:
 
 ```cpp
 ios::sync_with_stdio(false);
@@ -18,6 +18,6 @@ cin.tie(nullptr);
 cout.setf(std::ios::fixed); cout<<setprecision(6)<<value<<"\n";
 ```
 
-Tips:
-- Tip1: For relative/absolute error checks, print at least 1e-6 precision, often 1e-9 for doubles in contests.
-- Tip2: Use long double for more precision if needed and cast carefully.
+Съвети:
+- Съвет1: За проверки на относителна/абсолютна грешка, извеждайте поне 1e-6 точност, често 1e-9 за double в състезания.
+- Съвет2: Използвайте long double за повече точност ако е нужно и преобразувайте внимателно.

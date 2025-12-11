@@ -1,11 +1,11 @@
-# Treap / Rope (Implicit Treap)
+# Treap / Rope (Имплицитен Treap)
 
-Short description: Randomized binary search tree (treap) combining BST key-order with heap priorities. Implicit treap (rope) stores sequence by index and supports split/merge/insert/erase in O(log n).
+Кратко описание: Рандомизирано двоично дърво за търсене (treap), комбиниращо BST подредба по ключ с heap приоритети. Имплицитно treap (rope) съхранява последователност по индекс и поддържа split/merge/insert/erase в O(log n).
 
-- Complexity: O(log n) average per operation
-- Memory: O(n)
+- Сложност: O(log n) средно на операция
+- Памет: O(n)
 
-Common operations: split by index, merge two treaps, insert at position, erase range, reverse range (with lazy flags).
+Чести операции: split по индекс, merge на две treap-та, insert на позиция, erase на диапазон, reverse на диапазон (с lazy флагове).
 
 ```cpp
 // Implicit Treap (sequence / rope) with split/merge, insert, erase
@@ -80,7 +80,7 @@ Node* reverse_range(Node* root, int l, int r){
 
 ```
 
-Notes:
-- For ordered maps (key-based treap) store keys and maintain BST by key instead of implicit index.
-- Treaps are easy to persist if desired (copy nodes on path), but persistent treaps increase memory by O(log n) per modification.
+Бележки:
+- За подредени карти (treap по ключ), съхранявайте ключове и поддържайте BST по ключ вместо имплицитен индекс.
+- Treap-та са лесни за персистиране ако е нужно (копиране на върхове по пътя), но персистентните treap-та увеличават паметта с O(log n) на модификация.
 

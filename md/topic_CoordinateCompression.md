@@ -1,17 +1,17 @@
-# Coordinate Compression — mapping large ranges to small
+# Компресия на координати — преобразуване на големи диапазони към малки
 
-Short: map large coordinate values to small indices (1 to k) while preserving relative order; enables sparse storage and efficient algorithms on dense-indexed structures.
+Кратко: преобразуване на големи стойности на координати към малки индекси (от 1 до k), запазвайки относителния ред; позволява разредено съхранение и ефективни алгоритми върху плътно индексирани структури.
 
-When to use: large coordinate ranges, sparse 2D problems, segment tree on coordinate axes.
+Когато да се използва: големи диапазони на координати, разредени 2D задачи, сегментно дърво върху координатни оси.
 
-Complexity: O(n log n) for sorting and mapping, O(1) per coordinate lookup after compression.
+Сложност: O(n log n) за сортиране и преобразуване, O(1) за търсене на координата след компресия.
 
-Pitfalls:
-- Preserve relative order of coordinates; use stable sort or handle ties carefully.
-- When compressing multiple dimensions independently, ensure consistency in indexing.
-- Remember to map back to original coordinates when outputting results.
+Капани:
+- Запазвайте относителния ред на координатите; използвайте стабилно сортиране или внимателно обработвайте равенствата.
+- При компресиране на множество измерения независимо, осигурете последователност в индексирането.
+- Не забравяйте да преобразувате обратно към оригиналните координати при извеждане на резултати.
 
-Compact C++ template:
+Компактен C++ шаблон:
 
 ```cpp
 vector<int> compress(const vector<int>& coords) {
@@ -29,7 +29,7 @@ vector<int> compress(const vector<int>& coords) {
 // Mapping: 50->1, 100->2, 1000000->3
 ```
 
-Tips:
-- Tip1: For 2D problems, compress x and y separately; handle duplicate coordinates by unique().
-- Tip2: When combining coordinate compression with events (add/remove), sort events by compressed coordinate.
-- Tip3: Store original-to-compressed and compressed-to-original mappings for query-answer conversion.
+Съвети:
+- Съвет1: За 2D задачи, компресирайте x и y отделно; обработвайте дублирани координати чрез unique().
+- Съвет2: При комбиниране на компресия на координати със събития (добавяне/премахване), сортирайте събитията по компресирана координата.
+- Съвет3: Съхранявайте съответствия оригинал-към-компресирано и компресирано-към-оригинал за преобразуване на заявки-отговори.

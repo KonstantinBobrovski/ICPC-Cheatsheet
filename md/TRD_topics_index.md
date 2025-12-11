@@ -1,34 +1,34 @@
-# TRD Topics Index — Bratva.exe
+# TRD Индекс на теми — Bratva.exe
 
-Purpose: central index of topic pages to produce for the Team Reference Document (TRD). You asked for one MD file per topic; this index lists them and the planned order.
+Цел: централен индекс на тематични страници за създаване на Team Reference Document (TRD). Поискахте един MD файл на тема; този индекс ги изброява и планирания ред.
 
-Format notes:
-- Final TRD will be 24 pages, two columns per page. Each topic page should be sized to fit two columns (we'll provide compact templates).
-- For each topic file I will include: short description, when to use, complexity, pitfalls, compact C++ template, 1 quick example, 1 medium example reference, and 3 quick tips.
+Бележки по формат:
+- Финалният TRD ще бъде 24 страници, две колони на страница. Всяка тематична страница трябва да се побира в две колони (ще предоставим компактни шаблони).
+- За всеки файл на тема ще включя: кратко описание, кога да се използва, сложност, капани, компактен C++ шаблон, 1 бърз пример, 1 среден пример референция и 3 бързи съвета.
 
-Topics to create (one MD per topic):
+Теми за създаване (един MD на тема):
 
-1. LIS (O(n log n)) — length and reconstruction
-2. Fenwick Tree (BIT) — point update/prefix sum; range add/point query; range add/range sum (two-BIT)
-3. Disjoint Set Union (DSU) — union by rank, path compression, rollback note
-4. Segment Tree — static size (array-backed / heap-style) basics: sum/min/max, kth, find-first
-5. Segment Tree — dynamic/implicit + persistent notes
-6. Dijkstra — PQ implementation, sparse/dense notes
-7. Negative weights — Bellman-Ford, SPFA note, detection of negative cycles
-8. Topological Sort — Kahn and DFS approaches, cycle detection
-9. KMP — prefix function, pattern search, typical pitfalls
-10. Knapsack — 0/1 DP, space-optimized, bounded/unbounded variants
-11. SOS / Bitmask DP outline — SOS DP, iterate submasks, small-N bit DP patterns
-12. Union of Intervals / Sweep-line — interval merging, event sweep, segment union length
-13. `std::bitset` — fast bitset operations, masks, bitset tricks, fixed-size bitset usage
-14. Trie (prefix tree) — insertion, search, prefix counting, memory/time tradeoffs
-15. Radix techniques — radix sort for integers, radix-based counting, radix-trie notes
-16. Output formatting & precision — `std::setprecision`, `std::fixed`, `std::scientific`, printing doubles safely
-17. Useful Math snippets — `gcd`, `lcm`, modular arithmetic helpers, factorials and inverse factorials (nCr prep)
-18. Erase-remove idiom — `remove` + `erase` pattern, `remove_if`, container-specific caveats
+1. LIS (O(n log n)) — дължина и реконструкция
+2. Дърво на Фенуик (BIT) — точкова актуализация/префиксна сума; диапазонно добавяне/точкова заявка; диапазонно добавяне/диапазонна сума (две-BIT)
+3. Disjoint Set Union (DSU) — union by rank, компресия на пътя, бележка за rollback
+4. Сегментно дърво — статичен размер (масивно / heap-стил) основи: сума/мин/макс, k-ти, намери-първия
+5. Сегментно дърво — динамично/имплицитно + бележки за персистентност
+6. Дейкстра — имплементация с PQ, бележки за разредени/плътни графи
+7. Отрицателни тегла — Белман-Форд, бележка за SPFA, откриване на отрицателни цикли
+8. Топологично сортиране — подходи Кан и DFS, откриване на цикъл
+9. KMP — префикс-функция, търсене на шаблон, типични капани
+10. Раница — 0/1 DP, оптимизирано по пространство, ограничени/неограничени варианти
+11. SOS / Битмаск DP очертание — SOS DP, итериране на подмаски, шаблони за бит DP с малко N
+12. Обединение на интервали / Sweep-line — сливане на интервали, сканиране на събития, дължина на обединение на сегменти
+13. `std::bitset` — бързи bitset операции, маски, bitset трикове, употреба на bitset с фиксиран размер
+14. Trie (префиксно дърво) — вмъкване, търсене, броене на префикси, компромиси памет/време
+15. Radix техники — radix сортиране за цели числа, radix-базирано броене, бележки за radix-trie
+16. Форматиране на изход & точност — `std::setprecision`, `std::fixed`, `std::scientific`, безопасно печатане на doubles
+17. Полезни математически фрагменти — `gcd`, `lcm`, модулни аритметични помощници, факториели и обратни факториели (подготовка за nCr)
+18. Erase-remove идиом — `remove` + `erase` шаблон, `remove_if`, специфични за контейнери предпазни мерки
 
-Next steps:
-- Confirm this index. After confirmation I'll generate each topic file as `topic_<name>.md` (C++ templates by default). If you prefer Python templates instead, say so now.
+Следващи стъпки:
+- Потвърдете този индекс. След потвърждение ще генерирам всеки файл на тема като `topic_<име>.md` (C++ шаблони по подразбиране). Ако предпочитате Python шаблони, кажете сега.
 
 ---
-File created: `d:\Projects\TDR\TRD_topics_index.md`
+Създаден файл: `d:\Projects\TDR\TRD_topics_index.md`

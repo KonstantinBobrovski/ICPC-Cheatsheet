@@ -1,16 +1,16 @@
-# Dijkstra (shortest paths, non-negative weights)
+# Дейкстра (най-кратки пътища, неотрицателни тегла)
 
-Short: single-source shortest paths for non-negative edge weights using a priority queue; use min-heap. For integer weights and dense graphs consider Dial or radix-heap optimizations.
+Кратко: най-кратки пътища от един източник за неотрицателни тегла на ребра чрез приоритетна опашка; използвайте min-heap. За цялочислени тегла и плътни графи разгледайте оптимизациите Dial или radix-heap.
 
-When to use: graphs with non-negative weights, many shortest-path queries from single source.
+Когато да се използва: графи с неотрицателни тегла, много заявки за най-кратък път от един източник.
 
-Complexity: O((n+m) log n) with binary heap; O(m + n log C) with radix-heap for integer weights.
+Сложност: O((n+m) log n) с двоична купчина; O(m + n log C) с radix-heap за цялочислени тегла.
 
-Pitfalls:
-- Dijkstra does not handle negative edges — use Bellman-Ford or Johnson's algorithm.
-- Avoid relaxing outdated distances by checking popped distance.
+Капани:
+- Дейкстра не работи с отрицателни ребра — използвайте Белман-Форд или алгоритъм на Джонсън.
+- Избягвайте релаксиране на остарели разстояния чрез проверка на изваденото разстояние.
 
-Compact C++ template:
+Компактен C++ шаблон:
 
 ```cpp
 using pll = pair<long long,int>;
@@ -26,7 +26,7 @@ vector<long long> dijkstra(int s,int n,const vector<vector<pair<int,int>>>& g){
 }
 ```
 
-Tips:
-- Tip1: Use 0-1 BFS for edges with weights 0/1.
-- Tip2: For many sources, consider multi-source Dijkstra or rerooting techniques.
-- Tip3: Use adjacency lists with pairs (to, weight) and reserve vector sizes.
+Съвети:
+- Съвет1: Използвайте 0-1 BFS за ребра с тегла 0/1.
+- Съвет2: За много източници, разгледайте мулти-соурс Дейкстра или техники за прекореняване.
+- Съвет3: Използвайте списъци на съседство с двойки (to, weight) и резервирайте размерите на векторите.

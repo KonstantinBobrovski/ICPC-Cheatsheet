@@ -1,17 +1,17 @@
-# Longest Increasing Subsequence (LIS) — O(n log n)
+# Най-дълга растяща подредица (LIS) — O(n log n)
 
-Short: compute length (and optionally reconstruct) of the Longest Increasing Subsequence in O(n log n) using patience sorting / tails array.
+Кратко: изчисляване на дължината (и опционално реконструкция) на най-дългата растяща подредица в O(n log n) чрез patience sorting / tails масив.
 
-When to use: reorder / minimal moves problems, longest subsequence queries, transform-cost problems.
+Когато да се използва: задачи за преподреждане / минимални ходове, заявки за най-дълга подредица, задачи за цена на трансформация.
 
-Complexity: O(n log n) time, O(n) memory.
+Сложност: O(n log n) време, O(n) памет.
 
-Pitfalls:
-- Use lower_bound for strictly increasing? Use lower_bound for non-decreasing handling depending on problem requirement.
-- Keep values in long long if input values may exceed int.
-- To reconstruct, store predecessor indices and positions of tails.
+Капани:
+- Използвайте lower_bound за строго растящо? Използвайте lower_bound за ненамаляващо в зависимост от изискването на задачата.
+- Пазете стойностите в long long ако входните стойности могат да надвишат int.
+- За реконструкция, съхранявайте индекси на предшественици и позиции на опашките.
 
-Compact C++ template (length only):
+Компактен C++ шаблон (само дължина):
 
 ```cpp
 int lis_length(const vector<int>& a){
@@ -25,12 +25,12 @@ int lis_length(const vector<int>& a){
 }
 ```
 
-Reconstruction variant (indices) — sketch:
-- Maintain `tails_val[len]` = value, `tails_idx[len]` = index, and `prev[i]` pointer. When placing a[i] at pos, set prev[i] = tails_idx[pos-1]. At end, follow tails_idx[last] via prev[] to reconstruct.
+Вариант за реконструкция (индекси) — скица:
+- Поддържайте `tails_val[len]` = стойност, `tails_idx[len]` = индекс, и `prev[i]` указател. Когато поставяте a[i] на позиция pos, задайте prev[i] = tails_idx[pos-1]. В края, следвайте tails_idx[last] чрез prev[] за реконструкция.
 
-Example (quick): LIS of [3,1,2,1,8] => length 3 (1,2,8).
+Пример (бърз): LIS на [3,1,2,1,8] => дължина 3 (1,2,8).
 
-Tips:
-- Tip1: For non-decreasing LIS allow equal values by using upper_bound instead.
-- Tip2: Use coordinate compression when dealing with large values and additional BIT-based queries.
-- Tip3: Keep both length-only and reconstruct templates in your cheatsheet.
+Съвети:
+- Съвет1: За ненамаляваща LIS позволете равни стойности чрез upper_bound вместо това.
+- Съвет2: Използвайте компресия на координати при работа с големи стойности и допълнителни BIT-базирани заявки.
+- Съвет3: Пазете и шаблона само за дължина, и този за реконструкция в помагалото си.

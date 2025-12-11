@@ -1,16 +1,16 @@
-# Bellman-Ford / Negative Weights
+# Белман-Форд / Отрицателни тегла
 
-Short: single-source shortest paths allowing negative edge weights and detecting negative cycles. O(n*m) time.
+Кратко: най-кратки пътища от един източник, позволяващи отрицателни тегла на ребра и откриване на отрицателни цикли. Време O(n*m).
 
-When to use: graphs with negative edges or when negative-cycle detection is needed.
+Когато да се използва: графи с отрицателни ребра или когато е необходимо откриване на отрицателен цикъл.
 
-Complexity: O(n*m).
+Сложност: O(n*m).
 
-Pitfalls:
-- Slow for large graphs. SPFA sometimes faster but can degrade to worst-case; use with care.
-- Watch for overflow when accumulating distances; use large sentinel.
+Капани:
+- Бавен за големи графи. SPFA понякога е по-бърз, но може да деградира до най-лошия случай; използвайте внимателно.
+- Внимавайте за препълване при натрупване на разстояния; използвайте голяма стойност-часовой.
 
-Compact C++ template:
+Компактен C++ шаблон:
 
 ```cpp
 vector<long long> bellman_ford(int s,int n,const vector<tuple<int,int,int>>& edges){
@@ -29,5 +29,5 @@ vector<long long> bellman_ford(int s,int n,const vector<tuple<int,int,int>>& edg
 ```
 
 Tips:
-- Tip1: For negative edges but no negative cycles repeated many times, use Johnson's reweighting with Dijkstra.
-- Tip2: If you need to find nodes affected by negative cycles, propagate `neg` via BFS on graph.
+- Съвет1: За отрицателни ребра, но без отрицателни цикли повторени много пъти, използвайте претегляне на Джонсън с Дейкстра.
+- Съвет2: Ако трябва да намерите върхове, засегнати от отрицателни цикли, разпространете `neg` чрез BFS по графа.

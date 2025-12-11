@@ -1,14 +1,14 @@
-# Useful Math Snippets
+# Полезни математически фрагменти
 
-Short: commonly used math utilities and tricks: gcd/lcm, modular arithmetic, fast exponentiation, combinatorics (n choose k precomputation), modular inverses, and overflow-safe multiplication.
+Кратко: често използвани математически утилити и трикове: gcd/lcm, модулна аритметика, бързо степенуване, комбинаторика (предизчисление на n choose k), модулни обратни, и умножение безопасно от препълване.
 
-When to use: number theory tasks, combinatorics, modular-counting, geometry helpers.
+Когато да се използва: задачи от теория на числата, комбинаторика, модулно броене, геометрични помощни функции.
 
-Pitfalls:
-- Beware overflow when multiplying large long longs; use `__int128` when needed.
-- Modular inverse exists only when modulus is prime (use extended gcd for general case).
+Капани:
+- Внимавайте за препълване при умножение на големи long long; използвайте `__int128` когато е нужно.
+- Модулен обратен съществува само когато модулът е просто число (използвайте разширен gcd за общия случай).
 
-Compact C++ snippets:
+Компактни C++ фрагменти:
 
 ```cpp
 long long modpow(long long a,long long e,long long mod){ long long r=1; while(e){ if(e&1) r=(__int128)r*a%mod; a=(__int128)a*a%mod; e>>=1; } return r; }
@@ -18,6 +18,6 @@ long long gcdll(long long a,long long b){ return b?gcdll(b,a%b):a; }
 
 ```
 
-Tips:
-- Tip1: Use `__int128` for safe multiply before mod reduction.
-- Tip2: Precompute factorials and inverse factorials for repeated nCk queries.
+Съвети:
+- Съвет1: Използвайте `__int128` за безопасно умножение преди модулна редукция.
+- Съвет2: Предизчислете факториели и обратни факториели за повтарящи се nCk заявки.

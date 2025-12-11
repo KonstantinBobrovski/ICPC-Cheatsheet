@@ -1,17 +1,17 @@
-# Z-Algorithm — linear pattern matching
+# Z-Алгоритъм — линейно съвпадение на шаблон
 
-Short: compute Z-array (longest substring match with prefix) in O(n); alternative to KMP for substring search.
+Кратко: изчисляване на Z-масив (най-дълго съвпадение на подниз с префикс) в O(n); алтернатива на KMP за търсене на подниз.
 
-When to use: pattern matching, finding all occurrences of pattern in text, prefix matching problems.
+Когато да се използва: съвпадение на шаблон, намиране на всички срещания на шаблон в текст, задачи за съвпадение на префикс.
 
-Complexity: O(n + m) where n = text length, m = pattern length.
+Сложност: O(n + m), където n = дължина на текст, m = дължина на шаблон.
 
-Pitfalls:
-- Z-array is 0-indexed; be careful with boundary conditions.
-- When matching pattern in text, use pattern + '$' + text as input string.
-- Z[0] is often set to 0 or left undefined; avoid using it.
+Капани:
+- Z-масивът е 0-индексиран; внимавайте с гранични условия.
+- При съвпадение на шаблон в текст, използвайте шаблон + '$' + текст като входен низ.
+- Z[0] често се задава на 0 или се оставя недефинирано; избягвайте използването му.
 
-Compact C++ template:
+Компактен C++ шаблон:
 
 ```cpp
 vector<int> z_algorithm(const string& s) {
@@ -34,7 +34,7 @@ vector<int> z_search(const string& text, const string& pattern) {
 }
 ```
 
-Tips:
-- Tip1: Faster and simpler than KMP in practice for many competitive programmers.
-- Tip2: Use Z-array for period detection: if z[i] >= n-i, position i starts a period.
-- Tip3: Works well with hashing and rolling hash for approximate matching.
+Съвети:
+- Съвет1: По-бързо и по-просто от KMP на практика за много състезателни програмисти.
+- Съвет2: Използвайте Z-масив за откриване на период: ако z[i] >= n-i, позиция i започва период.
+- Съвет3: Работи добре с хеширане и rolling hash за приблизително съвпадение.

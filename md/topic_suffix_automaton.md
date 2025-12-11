@@ -1,24 +1,24 @@
-# Suffix Automaton
+# Суфиксен автомат
 
-One-line: Compact automaton that represents all substrings of a string; supports distinct-substring counts and occurrence queries.
+Накратко: Компактен автомат, който представя всички поднизове на низ; поддържа броене на различни поднизове и заявки за срещания.
 
-When to use: Substring frequency/occurrence queries, number of distinct substrings, longest common substring problems.
+Когато да се използва: Заявки за честота/срещания на поднизове, брой различни поднизове, задачи за най-дълъг общ подниз.
 
-Complexity: Build O(n) (amortized), memory O(n * alphabet factor).
+Сложност: Изграждане O(n) (амортизирано), памет O(n * фактор на азбука).
 
-Pitfalls: Watch memory for large alphabets; avoid storing large maps per state for tight memory budgets.
+Капани: Внимавайте за паметта при големи азбуки; избягвайте съхранение на големи maps на състояние при ограничен паметен бюджет.
 
-# Suffix Automaton
+# Суфиксен автомат
 
-One-line: Compact automaton that represents all substrings of a string; supports distinct-substring counts and occurrence queries.
+Накратко: Компактен автомат, който представя всички поднизове на низ; поддържа броене на различни поднизове и заявки за срещания.
 
-When to use: Substring frequency/occurrence queries, number of distinct substrings, longest common substring problems.
+Когато да се използва: Заявки за честота/срещания на поднизове, брой различни поднизове, задачи за най-дълъг общ подниз.
 
-Complexity: Build O(n) (amortized), memory O(n * alphabet factor).
+Сложност: Изграждане O(n) (амортизирано), памет O(n * фактор на азбука).
 
-Pitfalls: Watch memory for large alphabets; avoid storing large maps per state for tight memory budgets.
+Капани: Внимавайте за паметта при големи азбуки; избягвайте съхранение на големи maps на състояние при ограничен паметен бюджет.
 
-Template (C++):
+Шаблон (C++):
 ```cpp
 struct SA {
   struct Node { int link, len; unordered_map<char,int> next; };
@@ -44,4 +44,4 @@ struct SA {
 };
 ```
 
-Tips: For counting occurrences, propagate end-pos counts from longer to shorter states (topological by len).
+Съвети: За броене на срещания, разпространете броячи на крайни позиции от по-дълги към по-къси състояния (топологично по len).

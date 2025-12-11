@@ -1,42 +1,42 @@
-# ICPC Cheatsheet (TDR - Two-column Document Reference)
+# ICPC Помагало (TRD - Two-column Document Reference)
 
-A comprehensive quick-reference guide for competitive programming, containing compact pages for common algorithmic and programming contest topics.
+Изчерпателно бързо референтно ръководство за състезателно програмиране, съдържащо компактни страници за чести алгоритмични и състезателни теми.
 
-## Overview
+## Преглед
 
-This project generates a professional two-column PDF reference document from markdown source files. It's designed to be a portable, quick-access resource for ICPC (International Collegiate Programming Contest) competitors and other competitive programmers.
+Този проект генерира професионален PDF референтен документ с две колони от markdown изходни файлове. Той е проектиран да бъде преносим, бързодостъпен ресурс за ICPC (International Collegiate Programming Contest) състезатели и други състезателни програмисти.
 
-## Contents
+## Съдържание
 
-The cheatsheet covers 23 essential topics including:
+Помагалото покрива 23 основни теми, включително:
 
-- **Graph Algorithms**: Bellman-Ford, Dijkstra, Topological Sort
-- **Data Structures**: Disjoint Set Union (DSU), Fenwick Tree, Segment Tree (Static & Dynamic), Sparse Table, Trie, Suffix Automaton
-- **String Algorithms**: KMP, Pattern Matching
-- **Optimization Techniques**: Knapsack, LIS (Longest Increasing Subsequence), SOS DP (Sum over Subsets), Mo's Algorithm
-- **Utilities**: Bit manipulation (bitset), Hashing, Union Intervals, Radix Sort, Output Precision, Useful Math
+- **Графови алгоритми**: Белман-Форд, Дейкстра, Топологично сортиране
+- **Структури от данни**: Disjoint Set Union (DSU), Дърво на Фенуик, Сегментно дърво (Статично & Динамично), Sparse Table, Trie, Суфиксен автомат
+- **Низови алгоритми**: KMP, Съвпадение на шаблони
+- **Оптимизационни техники**: Раница, LIS (Най-дълга растяща подредица), SOS DP (Сума по подмножества), Алгоритъм на Мо
+- **Утилити**: Битова манипулация (bitset), Хеширане, Обединение на интервали, Radix сортиране, Точност на извеждане, Полезна математика
 
-For the complete list, see [Table of Contents](./md/00_TOC.md).
+За пълния списък, вижте [Съдържание](./md/00_TOC.md).
 
-## Project Structure
+## Структура на проекта
 
 ```
 TDR/
-├── md/                          # Markdown source files
-│   ├── 00_TOC.md               # Table of contents
-│   ├── topic_*.md              # Individual topic files
-│   └── TRD_topics_index.md      # Topics index
-├── scripts/                     # Build scripts
-│   ├── build_trd_js.js        # Main build script
-│   └── package.json            # Node.js dependencies
+├── md/                          # Markdown изходни файлове
+│   ├── 00_TOC.md               # Съдържание
+│   ├── topic_*.md              # Индивидуални файлове на теми
+│   └── TRD_topics_index.md      # Индекс на теми
+├── scripts/                     # Скриптове за изграждане
+│   ├── build_trd_js.js        # Основен скрипт за изграждане
+│   └── package.json            # Node.js зависимости
 ├── .gitignore
-└── README.md                    # This file
+└── README.md                    # Този файл
 ```
 
-## Requirements
+## Изисквания
 
-- **Node.js** (v14 or higher)
-- **npm** (comes with Node.js)
+- **Node.js** (v14 или по-висока)
+- **npm** (идва с Node.js)
 
 ## Installation
 
@@ -46,70 +46,70 @@ git clone https://github.com/KonstantinBobrovski/ICPC-Cheatsheet.git
 cd TDR
 ```
 
-2. Install dependencies:
+2. Инсталирайте зависимости:
 ```bash
 cd scripts
 npm install
 ```
 
-## Building the PDF
+## Изграждане на PDF
 
-To build the complete TDR PDF document:
+За изграждане на пълния TDR PDF документ:
 
 ```bash
 cd scripts
 npm run build
 ```
 
-This will:
-1. Process all markdown files from the `md/` directory
-2. Apply syntax highlighting to code examples
-3. Generate a two-column PDF layout
-4. Output the final PDF document
+Това ще:
+1. Обработи всички markdown файлове от `md/` директорията
+2. Приложи подчертаване на синтаксис на примерите с код
+3. Генерира двуколонен PDF формат
+4. Изведе финалния PDF документ
 
-To build without automatically opening the PDF:
+За изграждане без автоматично отваряне на PDF:
 ```bash
 npm run build:no-run
 ```
 
-## Dependencies
+## Зависимости
 
-- **[marked](https://marked.js.org/)** - Markdown parser
-- **[highlight.js](https://highlightjs.org/)** - Syntax highlighting for code blocks
-- **[Puppeteer](https://pptr.dev/)** - Headless Chrome for PDF generation
+- **[marked](https://marked.js.org/)** - Markdown парсър
+- **[highlight.js](https://highlightjs.org/)** - Подчертаване на синтаксис за блокове с код
+- **[Puppeteer](https://pptr.dev/)** - Headless Chrome за генериране на PDF
 
-## Features
+## Функции
 
-- 📄 **Two-column layout** for compact, printer-friendly format
-- 🎨 **Syntax highlighting** for all code examples
-- 📚 **Modular topics** - Easy to add new topics or modify existing ones
-- 🚀 **Quick reference** - Optimized for fast lookup during contests
-- 🔍 **Cross-referenced** - Well-organized table of contents
+- 📄 **Двуколонен формат** за компактен, готов за печат формат
+- 🎨 **Подчертаване на синтаксис** за всички примери с код
+- 📚 **Модулни теми** - Лесно добавяне на нови теми или модифициране на съществуващи
+- 🚀 **Бърза справка** - Оптимизирано за бързо търсене по време на състезания
+- 🔍 **Взаимосвързано** - Добре организирано съдържание
 
-## Usage Tips
+## Съвети за употреба
 
-- Keep the generated PDF accessible during practice and contests
-- Topics are ordered by frequency of use in typical ICPC contests
-- Code snippets are meant as quick reminders, not complete implementations
-- Customize topics as needed for your specific needs
+- Дръжте генерирания PDF достъпен по време на практика и състезания
+- Темите са подредени по честота на използване в типични ICPC състезания
+- Кодовите фрагменти са предназначени като бързи напомняния, не като пълни имплементации
+- Персонализирайте темите според вашите специфични нужди
 
-## Contributing
+## Принос
 
-To add or modify topics:
+За добавяне или модифициране на теми:
 
-1. Create or edit a markdown file in the `md/` directory following the naming pattern `topic_*.md`
-2. Update `00_TOC.md` with the new topic
-3. Run `npm run build` to generate the updated PDF
+1. Създайте или редактирайте markdown файл в `md/` директорията, следвайки шаблона за именуване `topic_*.md`
+2. Актуализирайте `00_TOC.md` с новата тема
+3. Изпълнете `npm run build` за генериране на актуализирания PDF
 
-## License
+## Лиценз
 
-This project is maintained by KonstantinBobrovski. Feel free to fork and adapt for your own use.
+Този проект се поддържа от KonstantinBobrovski. Свободни сте да го форкнете и адаптирате за собствена употреба.
 
-## Support
+## Поддръжка
 
-For issues, questions, or contributions, please visit the [GitHub repository](https://github.com/KonstantinBobrovski/ICPC-Cheatsheet).
+За проблеми, въпроси или приноси, моля посетете [GitHub хранилището](https://github.com/KonstantinBobrovski/ICPC-Cheatsheet).
 
 ---
 
-**Last Updated**: December 2025  
-**Version**: 1.0.0
+**Последна актуализация**: Декември 2025  
+**Версия**: 1.0.0

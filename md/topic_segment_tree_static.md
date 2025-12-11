@@ -1,17 +1,17 @@
-# Segment Tree (static/array-backed)
+# Сегментно дърво (статично/масивно)
 
-Short: array-backed segment tree (heap-style) for range queries and point/range updates. Fast, low-overhead, cache-friendly.
+Кратко: масивно сегментно дърво (стил heap) за заявки за диапазон и точкови/диапазонни актуализации. Бързо, с нисък overhead, cache-friendly.
 
-When to use: range sum/min/max, kth-order queries (with frequency segtree), range assignment/add with lazy propagation.
+Когато да се използва: сума/мин/макс на диапазон, k-ти заявки (с честотно segtree), диапазонно присвояване/добавяне с lazy propagation.
 
-Complexity: O(log n) per update/query, O(n) memory (4n safe bound).
+Сложност: O(log n) на актуализация/заявка, O(n) памет (4n безопасна граница).
 
-Pitfalls:
-- Use iterative or recursive variant; iterative (bottom-up) has smaller constant factors.
-- For range updates with lazy propagation, keep careful push/pull semantics.
-- Use 64-bit where sums can overflow.
+Капани:
+- Използвайте итеративен или рекурсивен вариант; итеративният (bottom-up) има по-малки константни фактори.
+- За диапазонни актуализации с lazy propagation, пазете внимателно push/pull семантика.
+- Използвайте 64-битови типове където сумите могат да препълнят.
 
-Compact recursive C++ template (point update, range query):
+Компактен рекурсивен C++ шаблон (точкова актуализация, заявка за диапазон):
 
 ```cpp
 struct SegTree{
@@ -34,9 +34,9 @@ struct SegTree{
 };
 ```
 
-Lazy propagation hint (range add): store `lazy[p]` and `push(p,l,r)` which applies `lazy[p]` to children.
+Lazy propagation съвет (диапазонно добавяне): съхранявайте `lazy[p]` и `push(p,l,r)`, който прилага `lazy[p]` към децата.
 
-Tips:
-- Tip1: For static arrays, consider iterative segment tree for smaller constants.
-- Tip2: For kth-order, store counts at nodes and walk tree to find k-th.
-- Tip3: Reserve size 4*n or use next power-of-two iterative implementation.
+Съвети:
+- Съвет1: За статични масиви, разгледайте итеративно сегментно дърво за по-малки константи.
+- Съвет2: За k-ти, съхранявайте броячи във върховете и обхождайте дървото за намиране на k-тия.
+- Съвет3: Резервирайте размер 4*n или използвайте итеративна имплементация с следваща степен на двете.

@@ -1,20 +1,20 @@
-# `std::bitset` and bit tricks
+# `std::bitset` и битови трикове
 
-Short: `std::bitset<N>` provides fast bitwise operations, counting, shifts. Useful for compact sets and fast convolution-like shifts.
+Кратко: `std::bitset<N>` предоставя бързи побитови операции, броене, измествания. Полезен за компактни множества и бързи свивания чрез измествания.
 
-When to use: boolean DP over small domains, fast set operations, masks where N is compile-time constant.
+Когато да се използва: булево DP над малки домейни, бързи операции с множества, маски където N е константа по време на компилация.
 
-Complexity: operations are O(N/word) but highly optimized.
+Сложност: операциите са O(N/word), но са силно оптимизирани.
 
-Pitfalls:
-- `std::bitset` requires compile-time size. For runtime-size use vector<uint64_t> or `boost::dynamic_bitset`.
-- Beware operator overloads precedence in expressions.
+Капани:
+- `std::bitset` изисква размер по време на компилация. За размер по време на изпълнение използвайте vector<uint64_t> или `boost::dynamic_bitset`.
+- Внимавайте за приоритета на операторите в изрази.
 
-Common operations:
+Чести операции:
 ```cpp
 bitset<1000> b; b.set(5); b.reset(3); b.flip(); b<<=2; auto c = (b & other); size_t cnt = b.count();
 ```
 
-Tips:
-- Tip1: Use bitset for knapsack boolean DP: shift and OR trick.
-- Tip2: Use builtin popcount `__builtin_popcountll` on words when using custom bit arrays.
+Съвети:
+- Съвет1: Използвайте bitset за булево DP за раница: трик с измествания и OR.
+- Съвет2: Използвайте вграден popcount `__builtin_popcountll` върху думи при използване на потребителски битови масиви.

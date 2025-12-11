@@ -1,16 +1,16 @@
-# Segment Tree (dynamic / persistent / implicit)
+# Сегментно дърво (динамично / персистентно / имплицитно)
 
-Short: dynamic or persistent segment trees allocate nodes on demand (sparse) or create versions for rollbacks/immutable snapshots.
+Кратко: динамични или персистентни сегментни дървета алокират върхове при нужда (разредени) или създават версии за връщания/неизменяеми снимки.
 
-When to use: coordinates too large for dense arrays, persistent queries over time (kth on prefix), memory-limited sparse ranges.
+Когато да се използва: координатите са твърде големи за плътни масиви, персистентни заявки във времето (k-ти на префикс), разредени диапазони с ограничена памет.
 
-Complexity: O(log C) per op (C = coordinate range or compressed size), memory O(#updates * log C) for persistent copies.
+Сложност: O(log C) на операция (C = координатен диапазон или компресиран размер), памет O(#актуализации * log C) за персистентни копия.
 
-Pitfalls:
-- Manage memory carefully; recursion depth on large ranges may be high.
-- For persistent trees, reuse unchanged child pointers to share structure.
+Капани:
+- Управлявайте паметта внимателно; дълбочината на рекурсия при големи диапазони може да е висока.
+- За персистентни дървета, преизползвайте непроменени детски указатели за споделяне на структура.
 
-Compact C++ implicit node template (range sum):
+Компактен C++ имплицитен върхов шаблон (сума на диапазон):
 
 ```cpp
 struct Node{ long long sum=0; Node *l=nullptr,*r=nullptr; };
@@ -26,7 +26,7 @@ Node* add(Node* v,int l,int r,int idx,long long delta){
 long long query(Node* v,int l,int r,int ql,int qr){ if(!v||ql>r||qr<l) return 0; if(ql<=l&&r<=qr) return v->sum; int m=(l+r)>>1; return query(v->l,l,m,ql,qr)+query(v->r,m+1,r,ql,qr); }
 ```
 
-Tips:
-- Tip1: Use pooling/arena allocator to avoid many small `new` calls.
-- Tip2: Use coordinate compression to reduce C to number of distinct coordinates.
-- Tip3: For persistent kth queries, build version for each prefix.
+Съвети:
+- Съвет1: Използвайте pooling/arena алокатор за избягване на много малки `new` извиквания.
+- Съвет2: Използвайте компресия на координати за намаляване на C до броя различни координати.
+- Съвет3: За персистентни k-ти заявки, изграждайте версия за всеки префикс.
